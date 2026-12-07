@@ -1,0 +1,5 @@
+<Solution>
+    <Folder Name="/src/">
+        <Project Path="src/AmazonEmr/AmazonEmr.csproj" />
+    </Folder>
+</Solution>
