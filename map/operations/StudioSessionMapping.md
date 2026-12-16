@@ -13,6 +13,7 @@ Accessor: `client.StudioSessionMapping` · Source: `src/AmazonEmr/Api/StudioSess
 - **Signature**: `CreateStudioSessionMapping(CreateStudioSessionMappingRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, CreateStudioSessionMappingError>> CreateStudioSessionMappingAsResult(CreateStudioSessionMappingRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CreateStudioSessionMappingError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -29,6 +30,7 @@ Accessor: `client.StudioSessionMapping` · Source: `src/AmazonEmr/Api/StudioSess
 - **Signature**: `DeleteStudioSessionMapping(DeleteStudioSessionMappingRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, DeleteStudioSessionMappingError>> DeleteStudioSessionMappingAsResult(DeleteStudioSessionMappingRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DeleteStudioSessionMappingError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -45,6 +47,7 @@ Accessor: `client.StudioSessionMapping` · Source: `src/AmazonEmr/Api/StudioSess
 - **Signature**: `GetStudioSessionMapping(GetStudioSessionMappingRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, GetStudioSessionMappingError>> GetStudioSessionMappingAsResult(GetStudioSessionMappingRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetStudioSessionMappingError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -61,6 +64,7 @@ Accessor: `client.StudioSessionMapping` · Source: `src/AmazonEmr/Api/StudioSess
 - **Signature**: `ListStudioSessionMappings(ListStudioSessionMappingsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, ListStudioSessionMappingsError>> ListStudioSessionMappingsAsResult(ListStudioSessionMappingsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListStudioSessionMappingsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -77,6 +81,7 @@ Accessor: `client.StudioSessionMapping` · Source: `src/AmazonEmr/Api/StudioSess
 - **Signature**: `UpdateStudioSessionMapping(UpdateStudioSessionMappingRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, UpdateStudioSessionMappingError>> UpdateStudioSessionMappingAsResult(UpdateStudioSessionMappingRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<UpdateStudioSessionMappingError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

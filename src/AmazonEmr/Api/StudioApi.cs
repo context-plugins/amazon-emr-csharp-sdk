@@ -53,6 +53,32 @@ public sealed class StudioApi
             cancellationToken);
 
     /// <summary>
+    /// Create Studio
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="VoidResponse"/> of <see cref="CreateStudioError"/> instance.</returns>
+    /// <remarks>
+    /// Creates a new Amazon EMR Studio.
+    /// </remarks>
+    public Task<ApiResult<VoidResponse, CreateStudioError>> CreateStudioAsResult(CreateStudioRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.DefaultAmazonEmrAutoTerminationPolicyApi("/#CreateStudio"),
+            [],
+            [],
+            [new HeaderParam("X-Amz-Target", request.XAmzTarget), new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            HttpMethod.Post,
+            EmptyBody.Instance,
+            VoidResponse.Instance,
+            CreateStudioError.Response,
+            _auth.Sigv4,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Delete Studio
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -67,6 +93,32 @@ public sealed class StudioApi
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
+            _server.DefaultAmazonEmrAutoTerminationPolicyApi("/#DeleteStudio"),
+            [],
+            [],
+            [new HeaderParam("X-Amz-Target", request.XAmzTarget), new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            HttpMethod.Post,
+            EmptyBody.Instance,
+            VoidResponse.Instance,
+            DeleteStudioError.Response,
+            _auth.Sigv4,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// Delete Studio
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="VoidResponse"/> of <see cref="DeleteStudioError"/> instance.</returns>
+    /// <remarks>
+    /// Removes an Amazon EMR Studio from the Studio metadata store.
+    /// </remarks>
+    public Task<ApiResult<VoidResponse, DeleteStudioError>> DeleteStudioAsResult(DeleteStudioRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
             _server.DefaultAmazonEmrAutoTerminationPolicyApi("/#DeleteStudio"),
             [],
             [],
@@ -107,6 +159,32 @@ public sealed class StudioApi
             cancellationToken);
 
     /// <summary>
+    /// Describe Studio
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="VoidResponse"/> of <see cref="DescribeStudioError"/> instance.</returns>
+    /// <remarks>
+    /// Returns details for the specified Amazon EMR Studio including ID, Name, VPC, Studio access URL, and so on.
+    /// </remarks>
+    public Task<ApiResult<VoidResponse, DescribeStudioError>> DescribeStudioAsResult(DescribeStudioRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.DefaultAmazonEmrAutoTerminationPolicyApi("/#DescribeStudio"),
+            [],
+            [],
+            [new HeaderParam("X-Amz-Target", request.XAmzTarget), new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            HttpMethod.Post,
+            EmptyBody.Instance,
+            VoidResponse.Instance,
+            DescribeStudioError.Response,
+            _auth.Sigv4,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// List Studios
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -134,6 +212,32 @@ public sealed class StudioApi
             cancellationToken);
 
     /// <summary>
+    /// List Studios
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="VoidResponse"/> of <see cref="ListStudiosError"/> instance.</returns>
+    /// <remarks>
+    /// Returns a list of all Amazon EMR Studios associated with the Amazon Web Services account. The list includes details such as ID, Studio Access URL, and creation time for each Studio.
+    /// </remarks>
+    public Task<ApiResult<VoidResponse, ListStudiosError>> ListStudiosAsResult(ListStudiosRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.DefaultAmazonEmrAutoTerminationPolicyApi("/#ListStudios"),
+            [],
+            [],
+            [new HeaderParam("X-Amz-Target", request.XAmzTarget), new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            HttpMethod.Post,
+            EmptyBody.Instance,
+            VoidResponse.Instance,
+            ListStudiosError.Response,
+            _auth.Sigv4,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Update Studio
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -148,6 +252,32 @@ public sealed class StudioApi
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
+            _server.DefaultAmazonEmrAutoTerminationPolicyApi("/#UpdateStudio"),
+            [],
+            [],
+            [new HeaderParam("X-Amz-Target", request.XAmzTarget), new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            HttpMethod.Post,
+            EmptyBody.Instance,
+            VoidResponse.Instance,
+            UpdateStudioError.Response,
+            _auth.Sigv4,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// Update Studio
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="VoidResponse"/> of <see cref="UpdateStudioError"/> instance.</returns>
+    /// <remarks>
+    /// Updates an Amazon EMR Studio configuration, including attributes such as name, description, and subnets.
+    /// </remarks>
+    public Task<ApiResult<VoidResponse, UpdateStudioError>> UpdateStudioAsResult(UpdateStudioRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
             _server.DefaultAmazonEmrAutoTerminationPolicyApi("/#UpdateStudio"),
             [],
             [],

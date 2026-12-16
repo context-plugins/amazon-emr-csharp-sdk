@@ -13,6 +13,7 @@ Accessor: `client.Operations` · Source: `src/AmazonEmr/Api/Operations.cs` · 33
 - **Signature**: `AddJobFlowSteps(AddJobFlowStepsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, AddJobFlowStepsError>> AddJobFlowStepsAsResult(AddJobFlowStepsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<AddJobFlowStepsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -29,6 +30,7 @@ Accessor: `client.Operations` · Source: `src/AmazonEmr/Api/Operations.cs` · 33
 - **Signature**: `AddTags(AddTagsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, AddTagsError>> AddTagsAsResult(AddTagsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<AddTagsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -45,6 +47,7 @@ Accessor: `client.Operations` · Source: `src/AmazonEmr/Api/Operations.cs` · 33
 - **Signature**: `CreatePersistentAppUi(CreatePersistentAppUiRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, CreatePersistentAppUiError>> CreatePersistentAppUiAsResult(CreatePersistentAppUiRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CreatePersistentAppUiError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -61,6 +64,7 @@ Accessor: `client.Operations` · Source: `src/AmazonEmr/Api/Operations.cs` · 33
 - **Signature**: `DescribeJobFlows(DescribeJobFlowsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, DescribeJobFlowsError>> DescribeJobFlowsAsResult(DescribeJobFlowsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DescribeJobFlowsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -77,6 +81,7 @@ Accessor: `client.Operations` · Source: `src/AmazonEmr/Api/Operations.cs` · 33
 - **Signature**: `DescribePersistentAppUi(DescribePersistentAppUiRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, DescribePersistentAppUiError>> DescribePersistentAppUiAsResult(DescribePersistentAppUiRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DescribePersistentAppUiError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -93,6 +98,7 @@ Accessor: `client.Operations` · Source: `src/AmazonEmr/Api/Operations.cs` · 33
 - **Signature**: `DescribeReleaseLabel(DescribeReleaseLabelRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, DescribeReleaseLabelError>> DescribeReleaseLabelAsResult(DescribeReleaseLabelRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DescribeReleaseLabelError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -109,6 +115,7 @@ Accessor: `client.Operations` · Source: `src/AmazonEmr/Api/Operations.cs` · 33
 - **Signature**: `GetBlockPublicAccessConfiguration(GetBlockPublicAccessConfigurationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, GetBlockPublicAccessConfigurationError>> GetBlockPublicAccessConfigurationAsResult(GetBlockPublicAccessConfigurationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetBlockPublicAccessConfigurationError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -125,6 +132,7 @@ Accessor: `client.Operations` · Source: `src/AmazonEmr/Api/Operations.cs` · 33
 - **Signature**: `GetClusterSessionCredentials(GetClusterSessionCredentialsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, GetClusterSessionCredentialsError>> GetClusterSessionCredentialsAsResult(GetClusterSessionCredentialsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetClusterSessionCredentialsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -141,6 +149,7 @@ Accessor: `client.Operations` · Source: `src/AmazonEmr/Api/Operations.cs` · 33
   - required: `ApplicationId`, `JobRunId`
 - **Query params (wire ← C#)**: `attempt` ← `Attempt`, `accessSystemProfileLogs` ← `AccessSystemProfileLogs`
 - **Returns**: `GetDashboardForJobRunResponse`
+- **Result**: `Task<ApiResult<GetDashboardForJobRunResponse, GetDashboardForJobRunError>> GetDashboardForJobRunAsResult(GetDashboardForJobRunRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetDashboardForJobRunError>` — **Case A (typed)**
 - **Error accessors**: `TryGetEmrServerlessValidationException([NotNullWhen(true)] out EmrServerlessValidationException? value)` [400] · `TryGetEmrServerlessResourceNotFoundException([NotNullWhen(true)] out EmrServerlessResourceNotFoundException? value)` [404] · `TryGetEmrServerlessInternalServerException([NotNullWhen(true)] out EmrServerlessInternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -160,6 +169,7 @@ Accessor: `client.Operations` · Source: `src/AmazonEmr/Api/Operations.cs` · 33
 - **Signature**: `GetManagedEndpointSessionCredentials(GetManagedEndpointSessionCredentialsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `EndpointIdentifier`, `VirtualClusterIdentifier`
 - **Returns**: `GetManagedEndpointSessionCredentialsResponse`
+- **Result**: `Task<ApiResult<GetManagedEndpointSessionCredentialsResponse, GetManagedEndpointSessionCredentialsError>> GetManagedEndpointSessionCredentialsAsResult(GetManagedEndpointSessionCredentialsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetManagedEndpointSessionCredentialsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetRequestThrottledException([NotNullWhen(true)] out RequestThrottledException? value)` [400] · `TryGetEmrContainersInternalServerException([NotNullWhen(true)] out EmrContainersInternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -179,6 +189,7 @@ Accessor: `client.Operations` · Source: `src/AmazonEmr/Api/Operations.cs` · 33
 - **Signature**: `GetOnClusterAppUiPresignedUrl(GetOnClusterAppUiPresignedUrlRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, GetOnClusterAppUiPresignedUrlError>> GetOnClusterAppUiPresignedUrlAsResult(GetOnClusterAppUiPresignedUrlRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetOnClusterAppUiPresignedUrlError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -195,6 +206,7 @@ Accessor: `client.Operations` · Source: `src/AmazonEmr/Api/Operations.cs` · 33
 - **Signature**: `GetPersistentAppUiPresignedUrl(GetPersistentAppUiPresignedUrlRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, GetPersistentAppUiPresignedUrlError>> GetPersistentAppUiPresignedUrlAsResult(GetPersistentAppUiPresignedUrlRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetPersistentAppUiPresignedUrlError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -211,6 +223,7 @@ Accessor: `client.Operations` · Source: `src/AmazonEmr/Api/Operations.cs` · 33
   - required: `ApplicationId`, `ResourceId`, `ResourceType`
 - **Query params (wire ← C#)**: `resourceId` ← `ResourceId`, `resourceType` ← `ResourceType`, `accessSystemProfileLogs` ← `AccessSystemProfileLogs`
 - **Returns**: `GetResourceDashboardResponse`
+- **Result**: `Task<ApiResult<GetResourceDashboardResponse, GetResourceDashboardError>> GetResourceDashboardAsResult(GetResourceDashboardRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetResourceDashboardError>` — **Case A (typed)**
 - **Error accessors**: `TryGetEmrServerlessValidationException([NotNullWhen(true)] out EmrServerlessValidationException? value)` [400] · `TryGetEmrServerlessResourceNotFoundException([NotNullWhen(true)] out EmrServerlessResourceNotFoundException? value)` [404] · `TryGetEmrServerlessInternalServerException([NotNullWhen(true)] out EmrServerlessInternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -230,6 +243,7 @@ Accessor: `client.Operations` · Source: `src/AmazonEmr/Api/Operations.cs` · 33
 - **Signature**: `GetSessionEndpoint2(GetSessionEndpoint2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, GetSessionEndpoint2Error>> GetSessionEndpoint2AsResult(GetSessionEndpoint2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetSessionEndpoint2Error>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -245,6 +259,7 @@ Accessor: `client.Operations` · Source: `src/AmazonEmr/Api/Operations.cs` · 33
 - **Signature**: `GetSessionEndpointAmazonEmrOperationsApi(GetSessionEndpointAmazonEmrOperationsApiRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `ApplicationId`, `SessionId`
 - **Returns**: `GetSessionEndpointResponse`
+- **Result**: `Task<ApiResult<GetSessionEndpointResponse, GetSessionEndpointAmazonEmrOperationsApiError>> GetSessionEndpointAmazonEmrOperationsApiAsResult(GetSessionEndpointAmazonEmrOperationsApiRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetSessionEndpointAmazonEmrOperationsApiError>` — **Case A (typed)**
 - **Error accessors**: `TryGetEmrServerlessValidationException([NotNullWhen(true)] out EmrServerlessValidationException? value)` [400] · `TryGetEmrServerlessResourceNotFoundException([NotNullWhen(true)] out EmrServerlessResourceNotFoundException? value)` [404] · `TryGetEmrServerlessInternalServerException([NotNullWhen(true)] out EmrServerlessInternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -264,6 +279,7 @@ Accessor: `client.Operations` · Source: `src/AmazonEmr/Api/Operations.cs` · 33
 - **Signature**: `ListBootstrapActions(ListBootstrapActionsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, ListBootstrapActionsError>> ListBootstrapActionsAsResult(ListBootstrapActionsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListBootstrapActionsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -280,6 +296,7 @@ Accessor: `client.Operations` · Source: `src/AmazonEmr/Api/Operations.cs` · 33
 - **Signature**: `ListInstances(ListInstancesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, ListInstancesError>> ListInstancesAsResult(ListInstancesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListInstancesError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -296,6 +313,7 @@ Accessor: `client.Operations` · Source: `src/AmazonEmr/Api/Operations.cs` · 33
   - required: `ApplicationId`, `JobRunId`
 - **Query params (wire ← C#)**: `nextToken` ← `NextToken`, `maxResults` ← `MaxResults`
 - **Returns**: `ListJobRunAttemptsResponse`
+- **Result**: `Task<ApiResult<ListJobRunAttemptsResponse, ListJobRunAttemptsError>> ListJobRunAttemptsAsResult(ListJobRunAttemptsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListJobRunAttemptsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetEmrServerlessValidationException([NotNullWhen(true)] out EmrServerlessValidationException? value)` [400] · `TryGetEmrServerlessResourceNotFoundException([NotNullWhen(true)] out EmrServerlessResourceNotFoundException? value)` [404] · `TryGetEmrServerlessInternalServerException([NotNullWhen(true)] out EmrServerlessInternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -315,6 +333,7 @@ Accessor: `client.Operations` · Source: `src/AmazonEmr/Api/Operations.cs` · 33
 - **Signature**: `ListReleaseLabels(ListReleaseLabelsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, ListReleaseLabelsError>> ListReleaseLabelsAsResult(ListReleaseLabelsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListReleaseLabelsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -331,6 +350,7 @@ Accessor: `client.Operations` · Source: `src/AmazonEmr/Api/Operations.cs` · 33
 - **Signature**: `ListSupportedInstanceTypes(ListSupportedInstanceTypesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, ListSupportedInstanceTypesError>> ListSupportedInstanceTypesAsResult(ListSupportedInstanceTypesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListSupportedInstanceTypesError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -347,6 +367,7 @@ Accessor: `client.Operations` · Source: `src/AmazonEmr/Api/Operations.cs` · 33
 - **Signature**: `PutAutoScalingPolicy(PutAutoScalingPolicyRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, RawError>> PutAutoScalingPolicyAsResult(PutAutoScalingPolicyRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<RawError>` — **Case B**
 
 | Type | Source |
@@ -361,6 +382,7 @@ Accessor: `client.Operations` · Source: `src/AmazonEmr/Api/Operations.cs` · 33
 - **Signature**: `PutBlockPublicAccessConfiguration(PutBlockPublicAccessConfigurationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, PutBlockPublicAccessConfigurationError>> PutBlockPublicAccessConfigurationAsResult(PutBlockPublicAccessConfigurationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<PutBlockPublicAccessConfigurationError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -377,6 +399,7 @@ Accessor: `client.Operations` · Source: `src/AmazonEmr/Api/Operations.cs` · 33
 - **Signature**: `RemoveAutoScalingPolicy(RemoveAutoScalingPolicyRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, RawError>> RemoveAutoScalingPolicyAsResult(RemoveAutoScalingPolicyRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<RawError>` — **Case B**
 
 | Type | Source |
@@ -391,6 +414,7 @@ Accessor: `client.Operations` · Source: `src/AmazonEmr/Api/Operations.cs` · 33
 - **Signature**: `RemoveTags(RemoveTagsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, RemoveTagsError>> RemoveTagsAsResult(RemoveTagsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<RemoveTagsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -407,6 +431,7 @@ Accessor: `client.Operations` · Source: `src/AmazonEmr/Api/Operations.cs` · 33
 - **Signature**: `RunJobFlow2(RunJobFlow2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, RunJobFlow2Error>> RunJobFlow2AsResult(RunJobFlow2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<RunJobFlow2Error>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -423,6 +448,7 @@ Accessor: `client.Operations` · Source: `src/AmazonEmr/Api/Operations.cs` · 33
 - **Signature**: `SetKeepJobFlowAliveWhenNoSteps(SetKeepJobFlowAliveWhenNoStepsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, SetKeepJobFlowAliveWhenNoStepsError>> SetKeepJobFlowAliveWhenNoStepsAsResult(SetKeepJobFlowAliveWhenNoStepsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<SetKeepJobFlowAliveWhenNoStepsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -439,6 +465,7 @@ Accessor: `client.Operations` · Source: `src/AmazonEmr/Api/Operations.cs` · 33
 - **Signature**: `SetTerminationProtection(SetTerminationProtectionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, SetTerminationProtectionError>> SetTerminationProtectionAsResult(SetTerminationProtectionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<SetTerminationProtectionError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -455,6 +482,7 @@ Accessor: `client.Operations` · Source: `src/AmazonEmr/Api/Operations.cs` · 33
 - **Signature**: `SetUnhealthyNodeReplacement(SetUnhealthyNodeReplacementRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, SetUnhealthyNodeReplacementError>> SetUnhealthyNodeReplacementAsResult(SetUnhealthyNodeReplacementRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<SetUnhealthyNodeReplacementError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -471,6 +499,7 @@ Accessor: `client.Operations` · Source: `src/AmazonEmr/Api/Operations.cs` · 33
 - **Signature**: `SetVisibleToAllUsers(SetVisibleToAllUsersRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, SetVisibleToAllUsersError>> SetVisibleToAllUsersAsResult(SetVisibleToAllUsersRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<SetVisibleToAllUsersError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -486,6 +515,7 @@ Accessor: `client.Operations` · Source: `src/AmazonEmr/Api/Operations.cs` · 33
 - **Signature**: `StartApplication(StartApplicationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `ApplicationId`
 - **Returns**: `IReadOnlyDictionary<string, JsonElement>`
+- **Result**: `Task<ApiResult<IReadOnlyDictionary<string, JsonElement>, StartApplicationError>> StartApplicationAsResult(StartApplicationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<StartApplicationError>` — **Case A (typed)**
 - **Error accessors**: `TryGetEmrServerlessValidationException([NotNullWhen(true)] out EmrServerlessValidationException? value)` [400] · `TryGetServiceQuotaExceededException([NotNullWhen(true)] out ServiceQuotaExceededException? value)` [402] · `TryGetEmrServerlessResourceNotFoundException([NotNullWhen(true)] out EmrServerlessResourceNotFoundException? value)` [404] · `TryGetEmrServerlessInternalServerException([NotNullWhen(true)] out EmrServerlessInternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -504,6 +534,7 @@ Accessor: `client.Operations` · Source: `src/AmazonEmr/Api/Operations.cs` · 33
 - **Signature**: `StopApplication(StopApplicationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `ApplicationId`
 - **Returns**: `IReadOnlyDictionary<string, JsonElement>`
+- **Result**: `Task<ApiResult<IReadOnlyDictionary<string, JsonElement>, StopApplicationError>> StopApplicationAsResult(StopApplicationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<StopApplicationError>` — **Case A (typed)**
 - **Error accessors**: `TryGetEmrServerlessValidationException([NotNullWhen(true)] out EmrServerlessValidationException? value)` [400] · `TryGetEmrServerlessResourceNotFoundException([NotNullWhen(true)] out EmrServerlessResourceNotFoundException? value)` [404] · `TryGetEmrServerlessInternalServerException([NotNullWhen(true)] out EmrServerlessInternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -522,6 +553,7 @@ Accessor: `client.Operations` · Source: `src/AmazonEmr/Api/Operations.cs` · 33
 - **Signature**: `TerminateJobFlows(TerminateJobFlowsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, TerminateJobFlowsError>> TerminateJobFlowsAsResult(TerminateJobFlowsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<TerminateJobFlowsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -538,6 +570,7 @@ Accessor: `client.Operations` · Source: `src/AmazonEmr/Api/Operations.cs` · 33
 - **Signature**: `TerminateSession(TerminateSessionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, TerminateSessionError>> TerminateSessionAsResult(TerminateSessionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<TerminateSessionError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

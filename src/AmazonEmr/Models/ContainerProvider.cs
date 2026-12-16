@@ -9,8 +9,9 @@ public record ContainerProvider
     /// <summary>
     /// The type of the container provider. Amazon EKS is the only supported type as of now.
     /// </summary>
+    [JsonInclude]
     [JsonPropertyName("type")]
-    public string Type { get; } = "EKS";
+    public string Type { get; private init; } = "EKS";
 
     /// <summary>
     /// The ID of the container cluster.

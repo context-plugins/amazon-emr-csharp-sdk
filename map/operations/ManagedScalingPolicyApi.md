@@ -13,6 +13,7 @@ Accessor: `client.ManagedScalingPolicyApi` · Source: `src/AmazonEmr/Api/Managed
 - **Signature**: `GetManagedScalingPolicy(GetManagedScalingPolicyRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, RawError>> GetManagedScalingPolicyAsResult(GetManagedScalingPolicyRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<RawError>` — **Case B**
 
 | Type | Source |
@@ -27,6 +28,7 @@ Accessor: `client.ManagedScalingPolicyApi` · Source: `src/AmazonEmr/Api/Managed
 - **Signature**: `PutManagedScalingPolicy(PutManagedScalingPolicyRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, RawError>> PutManagedScalingPolicyAsResult(PutManagedScalingPolicyRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<RawError>` — **Case B**
 
 | Type | Source |
@@ -41,6 +43,7 @@ Accessor: `client.ManagedScalingPolicyApi` · Source: `src/AmazonEmr/Api/Managed
 - **Signature**: `RemoveManagedScalingPolicy(RemoveManagedScalingPolicyRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, RawError>> RemoveManagedScalingPolicyAsResult(RemoveManagedScalingPolicyRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<RawError>` — **Case B**
 
 | Type | Source |

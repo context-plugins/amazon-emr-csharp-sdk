@@ -13,6 +13,7 @@ Accessor: `client.AutoTerminationPolicyApi` · Source: `src/AmazonEmr/Api/AutoTe
 - **Signature**: `GetAutoTerminationPolicy(GetAutoTerminationPolicyRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, RawError>> GetAutoTerminationPolicyAsResult(GetAutoTerminationPolicyRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<RawError>` — **Case B**
 
 | Type | Source |
@@ -27,6 +28,7 @@ Accessor: `client.AutoTerminationPolicyApi` · Source: `src/AmazonEmr/Api/AutoTe
 - **Signature**: `PutAutoTerminationPolicy(PutAutoTerminationPolicyRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, RawError>> PutAutoTerminationPolicyAsResult(PutAutoTerminationPolicyRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<RawError>` — **Case B**
 
 | Type | Source |
@@ -41,6 +43,7 @@ Accessor: `client.AutoTerminationPolicyApi` · Source: `src/AmazonEmr/Api/AutoTe
 - **Signature**: `RemoveAutoTerminationPolicy(RemoveAutoTerminationPolicyRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, RawError>> RemoveAutoTerminationPolicyAsResult(RemoveAutoTerminationPolicyRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<RawError>` — **Case B**
 
 | Type | Source |

@@ -13,6 +13,7 @@ Accessor: `client.NotebookExecutionApi` · Source: `src/AmazonEmr/Api/NotebookEx
 - **Signature**: `DescribeNotebookExecution(DescribeNotebookExecutionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, DescribeNotebookExecutionError>> DescribeNotebookExecutionAsResult(DescribeNotebookExecutionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DescribeNotebookExecutionError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -29,6 +30,7 @@ Accessor: `client.NotebookExecutionApi` · Source: `src/AmazonEmr/Api/NotebookEx
 - **Signature**: `ListNotebookExecutions(ListNotebookExecutionsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, ListNotebookExecutionsError>> ListNotebookExecutionsAsResult(ListNotebookExecutionsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListNotebookExecutionsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -45,6 +47,7 @@ Accessor: `client.NotebookExecutionApi` · Source: `src/AmazonEmr/Api/NotebookEx
 - **Signature**: `StartNotebookExecution(StartNotebookExecutionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, StartNotebookExecutionError>> StartNotebookExecutionAsResult(StartNotebookExecutionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<StartNotebookExecutionError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -61,6 +64,7 @@ Accessor: `client.NotebookExecutionApi` · Source: `src/AmazonEmr/Api/NotebookEx
 - **Signature**: `StopNotebookExecution(StopNotebookExecutionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, StopNotebookExecutionError>> StopNotebookExecutionAsResult(StopNotebookExecutionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<StopNotebookExecutionError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

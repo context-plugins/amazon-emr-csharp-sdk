@@ -13,6 +13,7 @@ Accessor: `client.InstanceFleetApi` · Source: `src/AmazonEmr/Api/InstanceFleetA
 - **Signature**: `AddInstanceFleet(AddInstanceFleetRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, AddInstanceFleetError>> AddInstanceFleetAsResult(AddInstanceFleetRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<AddInstanceFleetError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -29,6 +30,7 @@ Accessor: `client.InstanceFleetApi` · Source: `src/AmazonEmr/Api/InstanceFleetA
 - **Signature**: `ListInstanceFleets(ListInstanceFleetsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, ListInstanceFleetsError>> ListInstanceFleetsAsResult(ListInstanceFleetsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListInstanceFleetsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -45,6 +47,7 @@ Accessor: `client.InstanceFleetApi` · Source: `src/AmazonEmr/Api/InstanceFleetA
 - **Signature**: `ModifyInstanceFleet(ModifyInstanceFleetRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, ModifyInstanceFleetError>> ModifyInstanceFleetAsResult(ModifyInstanceFleetRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ModifyInstanceFleetError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

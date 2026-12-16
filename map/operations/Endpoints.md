@@ -13,6 +13,7 @@ Accessor: `client.Endpoints` · Source: `src/AmazonEmr/Api/Endpoints.cs` · 5 op
 - **Signature**: `CreateManagedEndpoint(CreateManagedEndpointRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `VirtualClusterId`
 - **Returns**: `CreateManagedEndpointResponse`
+- **Result**: `Task<ApiResult<CreateManagedEndpointResponse, CreateManagedEndpointError>> CreateManagedEndpointAsResult(CreateManagedEndpointRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CreateManagedEndpointError>` — **Case A (typed)**
 - **Error accessors**: `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [400] · `TryGetEmrContainersInternalServerException([NotNullWhen(true)] out EmrContainersInternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -32,6 +33,7 @@ Accessor: `client.Endpoints` · Source: `src/AmazonEmr/Api/Endpoints.cs` · 5 op
 - **Signature**: `DeleteManagedEndpoint(DeleteManagedEndpointRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`, `VirtualClusterId`
 - **Returns**: `DeleteManagedEndpointResponse`
+- **Result**: `Task<ApiResult<DeleteManagedEndpointResponse, DeleteManagedEndpointError>> DeleteManagedEndpointAsResult(DeleteManagedEndpointRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DeleteManagedEndpointError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetEmrContainersInternalServerException([NotNullWhen(true)] out EmrContainersInternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -50,6 +52,7 @@ Accessor: `client.Endpoints` · Source: `src/AmazonEmr/Api/Endpoints.cs` · 5 op
 - **Signature**: `DescribeManagedEndpoint(DescribeManagedEndpointRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`, `VirtualClusterId`
 - **Returns**: `DescribeManagedEndpointResponse`
+- **Result**: `Task<ApiResult<DescribeManagedEndpointResponse, DescribeManagedEndpointError>> DescribeManagedEndpointAsResult(DescribeManagedEndpointRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DescribeManagedEndpointError>` — **Case A (typed)**
 - **Error accessors**: `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [400] · `TryGetEmrContainersInternalServerException([NotNullWhen(true)] out EmrContainersInternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -67,6 +70,7 @@ Accessor: `client.Endpoints` · Source: `src/AmazonEmr/Api/Endpoints.cs` · 5 op
 - **Signature**: `GetSessionEndpoint(GetSessionEndpointRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `ApplicationId`, `SessionId`
 - **Returns**: `GetSessionEndpointResponse`
+- **Result**: `Task<ApiResult<GetSessionEndpointResponse, GetSessionEndpointError>> GetSessionEndpointAsResult(GetSessionEndpointRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetSessionEndpointError>` — **Case A (typed)**
 - **Error accessors**: `TryGetEmrServerlessValidationException([NotNullWhen(true)] out EmrServerlessValidationException? value)` [400] · `TryGetEmrServerlessResourceNotFoundException([NotNullWhen(true)] out EmrServerlessResourceNotFoundException? value)` [404] · `TryGetEmrServerlessInternalServerException([NotNullWhen(true)] out EmrServerlessInternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -87,6 +91,7 @@ Accessor: `client.Endpoints` · Source: `src/AmazonEmr/Api/Endpoints.cs` · 5 op
   - required: `VirtualClusterId`
 - **Query params (wire ← C#)**: `createdBefore` ← `CreatedBefore`, `createdAfter` ← `CreatedAfter`, `types` ← `Types`, `states` ← `States`, `maxResults` ← `MaxResults`, `nextToken` ← `NextToken`
 - **Returns**: `ListManagedEndpointsResponse`
+- **Result**: `Task<ApiResult<ListManagedEndpointsResponse, ListManagedEndpointsError>> ListManagedEndpointsAsResult(ListManagedEndpointsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListManagedEndpointsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetEmrContainersInternalServerException([NotNullWhen(true)] out EmrContainersInternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

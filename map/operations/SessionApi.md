@@ -13,6 +13,7 @@ Accessor: `client.SessionApi` · Source: `src/AmazonEmr/Api/SessionApi.cs` · 7 
 - **Signature**: `GetSession(GetSessionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, GetSessionError>> GetSessionAsResult(GetSessionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetSessionError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -28,6 +29,7 @@ Accessor: `client.SessionApi` · Source: `src/AmazonEmr/Api/SessionApi.cs` · 7 
 - **Signature**: `GetSessionAmazonEmrSessionApi(GetSessionAmazonEmrSessionApiRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `ApplicationId`, `SessionId`
 - **Returns**: `GetSessionResponse`
+- **Result**: `Task<ApiResult<GetSessionResponse, GetSessionAmazonEmrSessionApiError>> GetSessionAmazonEmrSessionApiAsResult(GetSessionAmazonEmrSessionApiRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetSessionAmazonEmrSessionApiError>` — **Case A (typed)**
 - **Error accessors**: `TryGetEmrServerlessValidationException([NotNullWhen(true)] out EmrServerlessValidationException? value)` [400] · `TryGetEmrServerlessResourceNotFoundException([NotNullWhen(true)] out EmrServerlessResourceNotFoundException? value)` [404] · `TryGetEmrServerlessInternalServerException([NotNullWhen(true)] out EmrServerlessInternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -47,6 +49,7 @@ Accessor: `client.SessionApi` · Source: `src/AmazonEmr/Api/SessionApi.cs` · 7 
 - **Signature**: `ListSessions(ListSessionsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, ListSessionsError>> ListSessionsAsResult(ListSessionsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListSessionsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -63,6 +66,7 @@ Accessor: `client.SessionApi` · Source: `src/AmazonEmr/Api/SessionApi.cs` · 7 
   - required: `ApplicationId`
 - **Query params (wire ← C#)**: `nextToken` ← `NextToken`, `maxResults` ← `MaxResults`, `states` ← `States`, `createdAtAfter` ← `CreatedAtAfter`, `createdAtBefore` ← `CreatedAtBefore`
 - **Returns**: `ListSessionsResponse`
+- **Result**: `Task<ApiResult<ListSessionsResponse, ListSessionsAmazonEmrSessionApiError>> ListSessionsAmazonEmrSessionApiAsResult(ListSessionsAmazonEmrSessionApiRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListSessionsAmazonEmrSessionApiError>` — **Case A (typed)**
 - **Error accessors**: `TryGetEmrServerlessValidationException([NotNullWhen(true)] out EmrServerlessValidationException? value)` [400] · `TryGetEmrServerlessResourceNotFoundException([NotNullWhen(true)] out EmrServerlessResourceNotFoundException? value)` [404] · `TryGetEmrServerlessInternalServerException([NotNullWhen(true)] out EmrServerlessInternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -82,6 +86,7 @@ Accessor: `client.SessionApi` · Source: `src/AmazonEmr/Api/SessionApi.cs` · 7 
 - **Signature**: `StartSession(StartSessionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, StartSessionError>> StartSessionAsResult(StartSessionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<StartSessionError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -97,6 +102,7 @@ Accessor: `client.SessionApi` · Source: `src/AmazonEmr/Api/SessionApi.cs` · 7 
 - **Signature**: `StartSessionAmazonEmrSessionApi(StartSessionAmazonEmrSessionApiRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `ApplicationId`
 - **Returns**: `StartSessionResponse`
+- **Result**: `Task<ApiResult<StartSessionResponse, StartSessionAmazonEmrSessionApiError>> StartSessionAmazonEmrSessionApiAsResult(StartSessionAmazonEmrSessionApiRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<StartSessionAmazonEmrSessionApiError>` — **Case A (typed)**
 - **Error accessors**: `TryGetEmrServerlessValidationException([NotNullWhen(true)] out EmrServerlessValidationException? value)` [400] · `TryGetServiceQuotaExceededException([NotNullWhen(true)] out ServiceQuotaExceededException? value)` [402] · `TryGetEmrServerlessResourceNotFoundException([NotNullWhen(true)] out EmrServerlessResourceNotFoundException? value)` [404] · `TryGetConflictException([NotNullWhen(true)] out ConflictException? value)` [409] · `TryGetEmrServerlessInternalServerException([NotNullWhen(true)] out EmrServerlessInternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -118,6 +124,7 @@ Accessor: `client.SessionApi` · Source: `src/AmazonEmr/Api/SessionApi.cs` · 7 
 - **Signature**: `TerminateSession2(TerminateSession2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `ApplicationId`, `SessionId`
 - **Returns**: `TerminateSessionResponse`
+- **Result**: `Task<ApiResult<TerminateSessionResponse, TerminateSession2Error>> TerminateSession2AsResult(TerminateSession2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<TerminateSession2Error>` — **Case A (typed)**
 - **Error accessors**: `TryGetEmrServerlessValidationException([NotNullWhen(true)] out EmrServerlessValidationException? value)` [400] · `TryGetEmrServerlessResourceNotFoundException([NotNullWhen(true)] out EmrServerlessResourceNotFoundException? value)` [404] · `TryGetEmrServerlessInternalServerException([NotNullWhen(true)] out EmrServerlessInternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

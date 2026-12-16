@@ -53,6 +53,32 @@ public sealed class AutoTerminationPolicyApi
             cancellationToken);
 
     /// <summary>
+    /// Get Auto Termination Policy
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="VoidResponse"/> of <see cref="RawError"/> instance.</returns>
+    /// <remarks>
+    /// Returns the auto-termination policy for an Amazon EMR cluster.
+    /// </remarks>
+    public Task<ApiResult<VoidResponse, RawError>> GetAutoTerminationPolicyAsResult(GetAutoTerminationPolicyRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.DefaultAmazonEmrAutoTerminationPolicyApi("/#GetAutoTerminationPolicy"),
+            [],
+            [],
+            [new HeaderParam("X-Amz-Target", request.XAmzTarget), new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            HttpMethod.Post,
+            EmptyBody.Instance,
+            VoidResponse.Instance,
+            RawErrorResponse.Instance,
+            _auth.Sigv4,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Put Auto Termination Policy
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -80,6 +106,32 @@ public sealed class AutoTerminationPolicyApi
             cancellationToken);
 
     /// <summary>
+    /// Put Auto Termination Policy
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="VoidResponse"/> of <see cref="RawError"/> instance.</returns>
+    /// <remarks>
+    /// Auto-termination is supported in Amazon EMR releases 5.30.0 and 6.1.0 and later. For more information, see Using an auto-termination policy. Creates or updates an auto-termination policy for an Amazon EMR cluster. An auto-termination policy defines the amount of idle time in seconds after which a cluster automatically terminates. For alternative cluster termination options, see Control cluster termination.
+    /// </remarks>
+    public Task<ApiResult<VoidResponse, RawError>> PutAutoTerminationPolicyAsResult(PutAutoTerminationPolicyRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.DefaultAmazonEmrAutoTerminationPolicyApi("/#PutAutoTerminationPolicy"),
+            [],
+            [],
+            [new HeaderParam("X-Amz-Target", request.XAmzTarget), new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            HttpMethod.Post,
+            EmptyBody.Instance,
+            VoidResponse.Instance,
+            RawErrorResponse.Instance,
+            _auth.Sigv4,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Remove Auto Termination Policy
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -94,6 +146,32 @@ public sealed class AutoTerminationPolicyApi
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
+            _server.DefaultAmazonEmrAutoTerminationPolicyApi("/#RemoveAutoTerminationPolicy"),
+            [],
+            [],
+            [new HeaderParam("X-Amz-Target", request.XAmzTarget), new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            HttpMethod.Post,
+            EmptyBody.Instance,
+            VoidResponse.Instance,
+            RawErrorResponse.Instance,
+            _auth.Sigv4,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// Remove Auto Termination Policy
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="VoidResponse"/> of <see cref="RawError"/> instance.</returns>
+    /// <remarks>
+    /// Removes an auto-termination policy from an Amazon EMR cluster.
+    /// </remarks>
+    public Task<ApiResult<VoidResponse, RawError>> RemoveAutoTerminationPolicyAsResult(RemoveAutoTerminationPolicyRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
             _server.DefaultAmazonEmrAutoTerminationPolicyApi("/#RemoveAutoTerminationPolicy"),
             [],
             [],

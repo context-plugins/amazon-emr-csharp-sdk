@@ -13,6 +13,7 @@ Accessor: `client.Jobruns` · Source: `src/AmazonEmr/Api/Jobruns.cs` · 8 operat
 - **Signature**: `CancelJobRun(CancelJobRunRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`, `VirtualClusterId`
 - **Returns**: `CancelJobRunResponse`
+- **Result**: `Task<ApiResult<CancelJobRunResponse, CancelJobRunError>> CancelJobRunAsResult(CancelJobRunRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CancelJobRunError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetEmrContainersInternalServerException([NotNullWhen(true)] out EmrContainersInternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -31,6 +32,7 @@ Accessor: `client.Jobruns` · Source: `src/AmazonEmr/Api/Jobruns.cs` · 8 operat
   - required: `ApplicationId`, `JobRunId`
 - **Query params (wire ← C#)**: `shutdownGracePeriodInSeconds` ← `ShutdownGracePeriodInSeconds`
 - **Returns**: `EmrServerlessCancelJobRunResponse`
+- **Result**: `Task<ApiResult<EmrServerlessCancelJobRunResponse, CancelJobRunAmazonEmrJobrunsApiError>> CancelJobRunAmazonEmrJobrunsApiAsResult(CancelJobRunAmazonEmrJobrunsApiRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CancelJobRunAmazonEmrJobrunsApiError>` — **Case A (typed)**
 - **Error accessors**: `TryGetEmrServerlessValidationException([NotNullWhen(true)] out EmrServerlessValidationException? value)` [400] · `TryGetEmrServerlessResourceNotFoundException([NotNullWhen(true)] out EmrServerlessResourceNotFoundException? value)` [404] · `TryGetEmrServerlessInternalServerException([NotNullWhen(true)] out EmrServerlessInternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -50,6 +52,7 @@ Accessor: `client.Jobruns` · Source: `src/AmazonEmr/Api/Jobruns.cs` · 8 operat
 - **Signature**: `DescribeJobRun(DescribeJobRunRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`, `VirtualClusterId`
 - **Returns**: `DescribeJobRunResponse`
+- **Result**: `Task<ApiResult<DescribeJobRunResponse, DescribeJobRunError>> DescribeJobRunAsResult(DescribeJobRunRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DescribeJobRunError>` — **Case A (typed)**
 - **Error accessors**: `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [400] · `TryGetEmrContainersInternalServerException([NotNullWhen(true)] out EmrContainersInternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -68,6 +71,7 @@ Accessor: `client.Jobruns` · Source: `src/AmazonEmr/Api/Jobruns.cs` · 8 operat
   - required: `ApplicationId`, `JobRunId`
 - **Query params (wire ← C#)**: `attempt` ← `Attempt`
 - **Returns**: `GetJobRunResponse`
+- **Result**: `Task<ApiResult<GetJobRunResponse, GetJobRunError>> GetJobRunAsResult(GetJobRunRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetJobRunError>` — **Case A (typed)**
 - **Error accessors**: `TryGetEmrServerlessValidationException([NotNullWhen(true)] out EmrServerlessValidationException? value)` [400] · `TryGetEmrServerlessResourceNotFoundException([NotNullWhen(true)] out EmrServerlessResourceNotFoundException? value)` [404] · `TryGetEmrServerlessInternalServerException([NotNullWhen(true)] out EmrServerlessInternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -88,6 +92,7 @@ Accessor: `client.Jobruns` · Source: `src/AmazonEmr/Api/Jobruns.cs` · 8 operat
   - required: `VirtualClusterId`
 - **Query params (wire ← C#)**: `createdBefore` ← `CreatedBefore`, `createdAfter` ← `CreatedAfter`, `name` ← `Name`, `states` ← `States`, `maxResults` ← `MaxResults`, `nextToken` ← `NextToken`
 - **Returns**: `ListJobRunsResponse`
+- **Result**: `Task<ApiResult<ListJobRunsResponse, ListJobRunsError>> ListJobRunsAsResult(ListJobRunsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListJobRunsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetEmrContainersInternalServerException([NotNullWhen(true)] out EmrContainersInternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -107,6 +112,7 @@ Accessor: `client.Jobruns` · Source: `src/AmazonEmr/Api/Jobruns.cs` · 8 operat
   - required: `ApplicationId`
 - **Query params (wire ← C#)**: `nextToken` ← `NextToken`, `maxResults` ← `MaxResults`, `createdAtAfter` ← `CreatedAtAfter`, `createdAtBefore` ← `CreatedAtBefore`, `states` ← `States`, `mode` ← `Mode`
 - **Returns**: `EmrServerlessListJobRunsResponse`
+- **Result**: `Task<ApiResult<EmrServerlessListJobRunsResponse, ListJobRunsAmazonEmrJobrunsApiError>> ListJobRunsAmazonEmrJobrunsApiAsResult(ListJobRunsAmazonEmrJobrunsApiRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListJobRunsAmazonEmrJobrunsApiError>` — **Case A (typed)**
 - **Error accessors**: `TryGetEmrServerlessValidationException([NotNullWhen(true)] out EmrServerlessValidationException? value)` [400] · `TryGetEmrServerlessInternalServerException([NotNullWhen(true)] out EmrServerlessInternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -125,6 +131,7 @@ Accessor: `client.Jobruns` · Source: `src/AmazonEmr/Api/Jobruns.cs` · 8 operat
 - **Signature**: `StartJobRun(StartJobRunRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `VirtualClusterId`
 - **Returns**: `StartJobRunResponse`
+- **Result**: `Task<ApiResult<StartJobRunResponse, StartJobRunError>> StartJobRunAsResult(StartJobRunRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<StartJobRunError>` — **Case A (typed)**
 - **Error accessors**: `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [400] · `TryGetEmrContainersInternalServerException([NotNullWhen(true)] out EmrContainersInternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -143,6 +150,7 @@ Accessor: `client.Jobruns` · Source: `src/AmazonEmr/Api/Jobruns.cs` · 8 operat
 - **Signature**: `StartJobRunAmazonEmrJobrunsApi(StartJobRunAmazonEmrJobrunsApiRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `ApplicationId`
 - **Returns**: `EmrServerlessStartJobRunResponse`
+- **Result**: `Task<ApiResult<EmrServerlessStartJobRunResponse, StartJobRunAmazonEmrJobrunsApiError>> StartJobRunAmazonEmrJobrunsApiAsResult(StartJobRunAmazonEmrJobrunsApiRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<StartJobRunAmazonEmrJobrunsApiError>` — **Case A (typed)**
 - **Error accessors**: `TryGetEmrServerlessValidationException([NotNullWhen(true)] out EmrServerlessValidationException? value)` [400] · `TryGetEmrServerlessResourceNotFoundException([NotNullWhen(true)] out EmrServerlessResourceNotFoundException? value)` [404] · `TryGetConflictException([NotNullWhen(true)] out ConflictException? value)` [409] · `TryGetEmrServerlessInternalServerException([NotNullWhen(true)] out EmrServerlessInternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

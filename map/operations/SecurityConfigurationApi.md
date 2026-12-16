@@ -13,6 +13,7 @@ Accessor: `client.SecurityConfigurationApi` · Source: `src/AmazonEmr/Api/Securi
 - **Signature**: `CreateSecurityConfiguration(CreateSecurityConfigurationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, CreateSecurityConfigurationError>> CreateSecurityConfigurationAsResult(CreateSecurityConfigurationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CreateSecurityConfigurationError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -28,6 +29,7 @@ Accessor: `client.SecurityConfigurationApi` · Source: `src/AmazonEmr/Api/Securi
 - **Auth**: `options.Sigv4`
 - **Signature**: `CreateSecurityConfigurationAmazonEmrSecurityConfigurationApi(CreateSecurityConfigurationAmazonEmrSecurityConfigurationApiRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `CreateSecurityConfigurationResponse`
+- **Result**: `Task<ApiResult<CreateSecurityConfigurationResponse, CreateSecurityConfigurationAmazonEmrSecurityConfigurationApiError>> CreateSecurityConfigurationAmazonEmrSecurityConfigurationApiAsResult(CreateSecurityConfigurationAmazonEmrSecurityConfigurationApiRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CreateSecurityConfigurationAmazonEmrSecurityConfigurationApiError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetEmrContainersInternalServerException([NotNullWhen(true)] out EmrContainersInternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -47,6 +49,7 @@ Accessor: `client.SecurityConfigurationApi` · Source: `src/AmazonEmr/Api/Securi
 - **Signature**: `DeleteSecurityConfiguration(DeleteSecurityConfigurationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, DeleteSecurityConfigurationError>> DeleteSecurityConfigurationAsResult(DeleteSecurityConfigurationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DeleteSecurityConfigurationError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -63,6 +66,7 @@ Accessor: `client.SecurityConfigurationApi` · Source: `src/AmazonEmr/Api/Securi
 - **Signature**: `DeleteSecurityConfigurationAmazonEmrSecurityConfigurationApi(DeleteSecurityConfigurationAmazonEmrSecurityConfigurationApiRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`
 - **Returns**: `DeleteSecurityConfigurationResponse`
+- **Result**: `Task<ApiResult<DeleteSecurityConfigurationResponse, DeleteSecurityConfigurationAmazonEmrSecurityConfigurationApiError>> DeleteSecurityConfigurationAmazonEmrSecurityConfigurationApiAsResult(DeleteSecurityConfigurationAmazonEmrSecurityConfigurationApiRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DeleteSecurityConfigurationAmazonEmrSecurityConfigurationApiError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetEmrContainersInternalServerException([NotNullWhen(true)] out EmrContainersInternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -81,6 +85,7 @@ Accessor: `client.SecurityConfigurationApi` · Source: `src/AmazonEmr/Api/Securi
 - **Signature**: `DescribeSecurityConfiguration(DescribeSecurityConfigurationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, DescribeSecurityConfigurationError>> DescribeSecurityConfigurationAsResult(DescribeSecurityConfigurationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DescribeSecurityConfigurationError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -97,6 +102,7 @@ Accessor: `client.SecurityConfigurationApi` · Source: `src/AmazonEmr/Api/Securi
 - **Signature**: `DescribeSecurityConfigurationAmazonEmrSecurityConfigurationApi(DescribeSecurityConfigurationAmazonEmrSecurityConfigurationApiRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`
 - **Returns**: `DescribeSecurityConfigurationResponse`
+- **Result**: `Task<ApiResult<DescribeSecurityConfigurationResponse, DescribeSecurityConfigurationAmazonEmrSecurityConfigurationApiError>> DescribeSecurityConfigurationAmazonEmrSecurityConfigurationApiAsResult(DescribeSecurityConfigurationAmazonEmrSecurityConfigurationApiRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DescribeSecurityConfigurationAmazonEmrSecurityConfigurationApiError>` — **Case A (typed)**
 - **Error accessors**: `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [400] · `TryGetEmrContainersInternalServerException([NotNullWhen(true)] out EmrContainersInternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -115,6 +121,7 @@ Accessor: `client.SecurityConfigurationApi` · Source: `src/AmazonEmr/Api/Securi
 - **Signature**: `ListSecurityConfigurations(ListSecurityConfigurationsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, ListSecurityConfigurationsError>> ListSecurityConfigurationsAsResult(ListSecurityConfigurationsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListSecurityConfigurationsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -131,6 +138,7 @@ Accessor: `client.SecurityConfigurationApi` · Source: `src/AmazonEmr/Api/Securi
 - **Signature**: `ListSecurityConfigurationsAmazonEmrSecurityConfigurationApi(ListSecurityConfigurationsAmazonEmrSecurityConfigurationApiRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Query params (wire ← C#)**: `createdAfter` ← `CreatedAfter`, `createdBefore` ← `CreatedBefore`, `maxResults` ← `MaxResults`, `nextToken` ← `NextToken`
 - **Returns**: `ListSecurityConfigurationsResponse`
+- **Result**: `Task<ApiResult<ListSecurityConfigurationsResponse, ListSecurityConfigurationsAmazonEmrSecurityConfigurationApiError>> ListSecurityConfigurationsAmazonEmrSecurityConfigurationApiAsResult(ListSecurityConfigurationsAmazonEmrSecurityConfigurationApiRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListSecurityConfigurationsAmazonEmrSecurityConfigurationApiError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetEmrContainersInternalServerException([NotNullWhen(true)] out EmrContainersInternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

@@ -1,6 +1,6 @@
 # Reference
 
-Every operation below is shown in its throwing form. On an error status it throws `ApiException<TError>` — the status code, headers, content type and the operation's error type, `RawError` (the raw body) when the spec declares none — and where an operation offers an `…AsResult` sibling, that sibling returns `ApiResult<TResponse, TError>` instead. A request that produces no usable response surfaces as `SdkConnectionException` or `SdkTimeoutException`, a body that does not match the documented response type as `ResponseDeserializationException`, and a required credential that is not configured, or one that cannot be applied, as `AuthSchemeException`; all of them derive from `SdkException` and name the failed call. See [README → Error Handling](README.md#error-handling).
+Every operation below is shown in its throwing form. On an error status it throws `ApiException<TError>` — the status code, headers, content type and the operation's error type, `RawError` (the raw body) when the spec declares none — and every operation's `…AsResult` sibling returns `ApiResult<TResponse, TError>` instead. A request that produces no usable response surfaces as `SdkConnectionException` or `SdkTimeoutException`, a body that does not match the documented response type as `ResponseDeserializationException`, and a required credential that is not configured, or one that cannot be applied, as `AuthSchemeException`; all of them derive from `SdkException` and name the failed call. See [README → Error Handling](README.md#error-handling).
 
 Every operation also takes an optional `RequestOptions`, after its request record when it has one. It changes the timeout, the number of retries, the headers, the log level or the hooks for that one call. See [README → Per-request options](README.md#per-request-options).
 
@@ -49,6 +49,30 @@ catch (ApiException<CreateApplicationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Applications.CreateApplicationAsResult(new CreateApplicationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CreateApplicationResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetEmrServerlessValidationException(out var payload))
+    {
+        // TODO: Handle 'payload' of type EmrServerlessValidationException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -67,6 +91,8 @@ catch (ApiException<CreateApplicationError> ex)
 **OnSuccess**: <code>[CreateApplicationResponse](src/AmazonEmr/Models/CreateApplicationResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonEmr/Core/Exceptions/ApiException.cs)&lt;[CreateApplicationError](src/AmazonEmr/Errors/CreateApplicationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CreateApplicationResponse, CreateApplicationError&gt;&gt; CreateApplicationAsResult(CreateApplicationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -118,6 +144,33 @@ catch (ApiException<DeleteApplicationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Applications.DeleteApplicationAsResult(new DeleteApplicationRequest
+{
+    ApplicationId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetEmrServerlessValidationException(out var payload))
+    {
+        // TODO: Handle 'payload' of type EmrServerlessValidationException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -136,6 +189,8 @@ catch (ApiException<DeleteApplicationError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonEmr/Core/Exceptions/ApiException.cs)&lt;[DeleteApplicationError](src/AmazonEmr/Errors/DeleteApplicationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, DeleteApplicationError&gt;&gt; DeleteApplicationAsResult(DeleteApplicationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -187,6 +242,33 @@ catch (ApiException<GetApplicationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Applications.GetApplicationAsResult(new GetApplicationRequest
+{
+    ApplicationId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetApplicationResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetEmrServerlessValidationException(out var payload))
+    {
+        // TODO: Handle 'payload' of type EmrServerlessValidationException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -205,6 +287,8 @@ catch (ApiException<GetApplicationError> ex)
 **OnSuccess**: <code>[GetApplicationResponse](src/AmazonEmr/Models/GetApplicationResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonEmr/Core/Exceptions/ApiException.cs)&lt;[GetApplicationError](src/AmazonEmr/Errors/GetApplicationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetApplicationResponse, GetApplicationError&gt;&gt; GetApplicationAsResult(GetApplicationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -253,6 +337,30 @@ catch (ApiException<ListApplicationsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Applications.ListApplicationsAsResult(new ListApplicationsRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListApplicationsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetEmrServerlessValidationException(out var payload))
+    {
+        // TODO: Handle 'payload' of type EmrServerlessValidationException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -271,6 +379,8 @@ catch (ApiException<ListApplicationsError> ex)
 **OnSuccess**: <code>[ListApplicationsResponse](src/AmazonEmr/Models/ListApplicationsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonEmr/Core/Exceptions/ApiException.cs)&lt;[ListApplicationsError](src/AmazonEmr/Errors/ListApplicationsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListApplicationsResponse, ListApplicationsError&gt;&gt; ListApplicationsAsResult(ListApplicationsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -322,6 +432,33 @@ catch (ApiException<UpdateApplicationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Applications.UpdateApplicationAsResult(new UpdateApplicationRequest
+{
+    ApplicationId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type UpdateApplicationResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetEmrServerlessValidationException(out var payload))
+    {
+        // TODO: Handle 'payload' of type EmrServerlessValidationException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -340,6 +477,8 @@ catch (ApiException<UpdateApplicationError> ex)
 **OnSuccess**: <code>[UpdateApplicationResponse](src/AmazonEmr/Models/UpdateApplicationResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonEmr/Core/Exceptions/ApiException.cs)&lt;[UpdateApplicationError](src/AmazonEmr/Errors/UpdateApplicationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;UpdateApplicationResponse, UpdateApplicationError&gt;&gt; UpdateApplicationAsResult(UpdateApplicationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -391,6 +530,26 @@ catch (ApiException<RawError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AutoTerminationPolicyApi.GetAutoTerminationPolicyAsResult(new GetAutoTerminationPolicyRequest
+{
+    XAmzTarget = XAmzTarget.ElasticMapReduceGetAutoTerminationPolicy,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    // TODO: Handle 'error' of type RawError
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -409,6 +568,8 @@ catch (ApiException<RawError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonEmr/Core/Exceptions/ApiException.cs)&lt;[RawError](src/AmazonEmr/Core/ErrorResponse/RawError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, RawError&gt;&gt; GetAutoTerminationPolicyAsResult(GetAutoTerminationPolicyRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -456,6 +617,26 @@ catch (ApiException<RawError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AutoTerminationPolicyApi.PutAutoTerminationPolicyAsResult(new PutAutoTerminationPolicyRequest
+{
+    XAmzTarget = XAmzTargetPutAutoTerminationPolicy.ElasticMapReducePutAutoTerminationPolicy,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    // TODO: Handle 'error' of type RawError
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -474,6 +655,8 @@ catch (ApiException<RawError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonEmr/Core/Exceptions/ApiException.cs)&lt;[RawError](src/AmazonEmr/Core/ErrorResponse/RawError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, RawError&gt;&gt; PutAutoTerminationPolicyAsResult(PutAutoTerminationPolicyRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -521,6 +704,27 @@ catch (ApiException<RawError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AutoTerminationPolicyApi.RemoveAutoTerminationPolicyAsResult(
+    new RemoveAutoTerminationPolicyRequest
+    {
+        XAmzTarget = XAmzTargetRemoveAutoTerminationPolicy.ElasticMapReduceRemoveAutoTerminationPolicy,
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    // TODO: Handle 'error' of type RawError
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -539,6 +743,8 @@ catch (ApiException<RawError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonEmr/Core/Exceptions/ApiException.cs)&lt;[RawError](src/AmazonEmr/Core/ErrorResponse/RawError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, RawError&gt;&gt; RemoveAutoTerminationPolicyAsResult(RemoveAutoTerminationPolicyRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -593,6 +799,29 @@ catch (ApiException<DescribeClusterError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Clusters.DescribeClusterAsResult(new DescribeClusterRequest
+{
+    XAmzTarget = XAmzTargetAmazonEmrClustersApi.ElasticMapReduceDescribeCluster,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -611,6 +840,8 @@ catch (ApiException<DescribeClusterError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonEmr/Core/Exceptions/ApiException.cs)&lt;[DescribeClusterError](src/AmazonEmr/Errors/DescribeClusterError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DescribeClusterError&gt;&gt; DescribeClusterAsResult(DescribeClusterRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -661,6 +892,29 @@ catch (ApiException<ListClustersError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Clusters.ListClustersAsResult(new ListClustersRequest
+{
+    XAmzTarget = XAmzTargetListClusters.ElasticMapReduceListClusters,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -679,6 +933,8 @@ catch (ApiException<ListClustersError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonEmr/Core/Exceptions/ApiException.cs)&lt;[ListClustersError](src/AmazonEmr/Errors/ListClustersError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, ListClustersError&gt;&gt; ListClustersAsResult(ListClustersRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -729,6 +985,29 @@ catch (ApiException<ModifyClusterError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Clusters.ModifyClusterAsResult(new ModifyClusterRequest
+{
+    XAmzTarget = XAmzTargetModifyCluster.ElasticMapReduceModifyCluster,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -747,6 +1026,8 @@ catch (ApiException<ModifyClusterError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonEmr/Core/Exceptions/ApiException.cs)&lt;[ModifyClusterError](src/AmazonEmr/Errors/ModifyClusterError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, ModifyClusterError&gt;&gt; ModifyClusterAsResult(ModifyClusterRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -797,6 +1078,29 @@ catch (ApiException<RunJobFlowError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Clusters.RunJobFlowAsResult(new RunJobFlowRequest
+{
+    XAmzTarget = XAmzTargetRunJobFlow.ElasticMapReduceRunJobFlow,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -815,6 +1119,8 @@ catch (ApiException<RunJobFlowError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonEmr/Core/Exceptions/ApiException.cs)&lt;[RunJobFlowError](src/AmazonEmr/Errors/RunJobFlowError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, RunJobFlowError&gt;&gt; RunJobFlowAsResult(RunJobFlowRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -870,6 +1176,33 @@ catch (ApiException<CreateManagedEndpointError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Endpoints.CreateManagedEndpointAsResult(new CreateManagedEndpointRequest
+{
+    VirtualClusterId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CreateManagedEndpointResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetResourceNotFoundException(out var payload))
+    {
+        // TODO: Handle 'payload' of type ResourceNotFoundException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -888,6 +1221,8 @@ catch (ApiException<CreateManagedEndpointError> ex)
 **OnSuccess**: <code>[CreateManagedEndpointResponse](src/AmazonEmr/Models/CreateManagedEndpointResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonEmr/Core/Exceptions/ApiException.cs)&lt;[CreateManagedEndpointError](src/AmazonEmr/Errors/CreateManagedEndpointError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CreateManagedEndpointResponse, CreateManagedEndpointError&gt;&gt; CreateManagedEndpointAsResult(CreateManagedEndpointRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -940,6 +1275,34 @@ catch (ApiException<DeleteManagedEndpointError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Endpoints.DeleteManagedEndpointAsResult(new DeleteManagedEndpointRequest
+{
+    Id = "some example string",
+    VirtualClusterId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DeleteManagedEndpointResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -958,6 +1321,8 @@ catch (ApiException<DeleteManagedEndpointError> ex)
 **OnSuccess**: <code>[DeleteManagedEndpointResponse](src/AmazonEmr/Models/DeleteManagedEndpointResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonEmr/Core/Exceptions/ApiException.cs)&lt;[DeleteManagedEndpointError](src/AmazonEmr/Errors/DeleteManagedEndpointError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DeleteManagedEndpointResponse, DeleteManagedEndpointError&gt;&gt; DeleteManagedEndpointAsResult(DeleteManagedEndpointRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1010,6 +1375,34 @@ catch (ApiException<DescribeManagedEndpointError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Endpoints.DescribeManagedEndpointAsResult(new DescribeManagedEndpointRequest
+{
+    Id = "some example string",
+    VirtualClusterId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DescribeManagedEndpointResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetResourceNotFoundException(out var payload))
+    {
+        // TODO: Handle 'payload' of type ResourceNotFoundException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1028,6 +1421,8 @@ catch (ApiException<DescribeManagedEndpointError> ex)
 **OnSuccess**: <code>[DescribeManagedEndpointResponse](src/AmazonEmr/Models/DescribeManagedEndpointResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonEmr/Core/Exceptions/ApiException.cs)&lt;[DescribeManagedEndpointError](src/AmazonEmr/Errors/DescribeManagedEndpointError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DescribeManagedEndpointResponse, DescribeManagedEndpointError&gt;&gt; DescribeManagedEndpointAsResult(DescribeManagedEndpointRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1080,6 +1475,34 @@ catch (ApiException<GetSessionEndpointError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Endpoints.GetSessionEndpointAsResult(new GetSessionEndpointRequest
+{
+    ApplicationId = "some example string",
+    SessionId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetSessionEndpointResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetEmrServerlessValidationException(out var payload))
+    {
+        // TODO: Handle 'payload' of type EmrServerlessValidationException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1098,6 +1521,8 @@ catch (ApiException<GetSessionEndpointError> ex)
 **OnSuccess**: <code>[GetSessionEndpointResponse](src/AmazonEmr/Models/GetSessionEndpointResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonEmr/Core/Exceptions/ApiException.cs)&lt;[GetSessionEndpointError](src/AmazonEmr/Errors/GetSessionEndpointError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetSessionEndpointResponse, GetSessionEndpointError&gt;&gt; GetSessionEndpointAsResult(GetSessionEndpointRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1149,6 +1574,33 @@ catch (ApiException<ListManagedEndpointsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Endpoints.ListManagedEndpointsAsResult(new ListManagedEndpointsRequest
+{
+    VirtualClusterId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListManagedEndpointsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1167,6 +1619,8 @@ catch (ApiException<ListManagedEndpointsError> ex)
 **OnSuccess**: <code>[ListManagedEndpointsResponse](src/AmazonEmr/Models/ListManagedEndpointsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonEmr/Core/Exceptions/ApiException.cs)&lt;[ListManagedEndpointsError](src/AmazonEmr/Errors/ListManagedEndpointsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListManagedEndpointsResponse, ListManagedEndpointsError&gt;&gt; ListManagedEndpointsAsResult(ListManagedEndpointsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1221,6 +1675,29 @@ catch (ApiException<AddInstanceFleetError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.InstanceFleetApi.AddInstanceFleetAsResult(new AddInstanceFleetRequest
+{
+    XAmzTarget = XAmzTargetAmazonEmrInstanceFleetApi.ElasticMapReduceAddInstanceFleet,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1239,6 +1716,8 @@ catch (ApiException<AddInstanceFleetError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonEmr/Core/Exceptions/ApiException.cs)&lt;[AddInstanceFleetError](src/AmazonEmr/Errors/AddInstanceFleetError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, AddInstanceFleetError&gt;&gt; AddInstanceFleetAsResult(AddInstanceFleetRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1289,6 +1768,29 @@ catch (ApiException<ListInstanceFleetsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.InstanceFleetApi.ListInstanceFleetsAsResult(new ListInstanceFleetsRequest
+{
+    XAmzTarget = XAmzTargetListInstanceFleets.ElasticMapReduceListInstanceFleets,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1307,6 +1809,8 @@ catch (ApiException<ListInstanceFleetsError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonEmr/Core/Exceptions/ApiException.cs)&lt;[ListInstanceFleetsError](src/AmazonEmr/Errors/ListInstanceFleetsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, ListInstanceFleetsError&gt;&gt; ListInstanceFleetsAsResult(ListInstanceFleetsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1357,6 +1861,29 @@ catch (ApiException<ModifyInstanceFleetError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.InstanceFleetApi.ModifyInstanceFleetAsResult(new ModifyInstanceFleetRequest
+{
+    XAmzTarget = XAmzTargetModifyInstanceFleet.ElasticMapReduceModifyInstanceFleet,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1375,6 +1902,8 @@ catch (ApiException<ModifyInstanceFleetError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonEmr/Core/Exceptions/ApiException.cs)&lt;[ModifyInstanceFleetError](src/AmazonEmr/Errors/ModifyInstanceFleetError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, ModifyInstanceFleetError&gt;&gt; ModifyInstanceFleetAsResult(ModifyInstanceFleetRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1429,6 +1958,29 @@ catch (ApiException<AddInstanceGroupsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.InstanceGroupApi.AddInstanceGroupsAsResult(new AddInstanceGroupsRequest
+{
+    XAmzTarget = XAmzTargetAmazonEmrInstanceGroupApi.ElasticMapReduceAddInstanceGroups,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1447,6 +1999,8 @@ catch (ApiException<AddInstanceGroupsError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonEmr/Core/Exceptions/ApiException.cs)&lt;[AddInstanceGroupsError](src/AmazonEmr/Errors/AddInstanceGroupsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, AddInstanceGroupsError&gt;&gt; AddInstanceGroupsAsResult(AddInstanceGroupsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1497,6 +2051,29 @@ catch (ApiException<ListInstanceGroupsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.InstanceGroupApi.ListInstanceGroupsAsResult(new ListInstanceGroupsRequest
+{
+    XAmzTarget = XAmzTargetListInstanceGroups.ElasticMapReduceListInstanceGroups,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1515,6 +2092,8 @@ catch (ApiException<ListInstanceGroupsError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonEmr/Core/Exceptions/ApiException.cs)&lt;[ListInstanceGroupsError](src/AmazonEmr/Errors/ListInstanceGroupsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, ListInstanceGroupsError&gt;&gt; ListInstanceGroupsAsResult(ListInstanceGroupsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1565,6 +2144,29 @@ catch (ApiException<ModifyInstanceGroupsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.InstanceGroupApi.ModifyInstanceGroupsAsResult(new ModifyInstanceGroupsRequest
+{
+    XAmzTarget = XAmzTargetModifyInstanceGroups.ElasticMapReduceModifyInstanceGroups,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1583,6 +2185,8 @@ catch (ApiException<ModifyInstanceGroupsError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonEmr/Core/Exceptions/ApiException.cs)&lt;[ModifyInstanceGroupsError](src/AmazonEmr/Errors/ModifyInstanceGroupsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, ModifyInstanceGroupsError&gt;&gt; ModifyInstanceGroupsAsResult(ModifyInstanceGroupsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1635,6 +2239,30 @@ catch (ApiException<CreateJobTemplateError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.JobTemplates.CreateJobTemplateAsResult(new CreateJobTemplateRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CreateJobTemplateResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetResourceNotFoundException(out var payload))
+    {
+        // TODO: Handle 'payload' of type ResourceNotFoundException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1653,6 +2281,8 @@ catch (ApiException<CreateJobTemplateError> ex)
 **OnSuccess**: <code>[CreateJobTemplateResponse](src/AmazonEmr/Models/CreateJobTemplateResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonEmr/Core/Exceptions/ApiException.cs)&lt;[CreateJobTemplateError](src/AmazonEmr/Errors/CreateJobTemplateError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CreateJobTemplateResponse, CreateJobTemplateError&gt;&gt; CreateJobTemplateAsResult(CreateJobTemplateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1704,6 +2334,33 @@ catch (ApiException<DeleteJobTemplateError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.JobTemplates.DeleteJobTemplateAsResult(new DeleteJobTemplateRequest
+{
+    Id = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DeleteJobTemplateResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1722,6 +2379,8 @@ catch (ApiException<DeleteJobTemplateError> ex)
 **OnSuccess**: <code>[DeleteJobTemplateResponse](src/AmazonEmr/Models/DeleteJobTemplateResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonEmr/Core/Exceptions/ApiException.cs)&lt;[DeleteJobTemplateError](src/AmazonEmr/Errors/DeleteJobTemplateError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DeleteJobTemplateResponse, DeleteJobTemplateError&gt;&gt; DeleteJobTemplateAsResult(DeleteJobTemplateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1773,6 +2432,33 @@ catch (ApiException<DescribeJobTemplateError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.JobTemplates.DescribeJobTemplateAsResult(new DescribeJobTemplateRequest
+{
+    Id = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DescribeJobTemplateResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetResourceNotFoundException(out var payload))
+    {
+        // TODO: Handle 'payload' of type ResourceNotFoundException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1791,6 +2477,8 @@ catch (ApiException<DescribeJobTemplateError> ex)
 **OnSuccess**: <code>[DescribeJobTemplateResponse](src/AmazonEmr/Models/DescribeJobTemplateResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonEmr/Core/Exceptions/ApiException.cs)&lt;[DescribeJobTemplateError](src/AmazonEmr/Errors/DescribeJobTemplateError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DescribeJobTemplateResponse, DescribeJobTemplateError&gt;&gt; DescribeJobTemplateAsResult(DescribeJobTemplateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1839,6 +2527,30 @@ catch (ApiException<ListJobTemplatesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.JobTemplates.ListJobTemplatesAsResult(new ListJobTemplatesRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListJobTemplatesResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1857,6 +2569,8 @@ catch (ApiException<ListJobTemplatesError> ex)
 **OnSuccess**: <code>[ListJobTemplatesResponse](src/AmazonEmr/Models/ListJobTemplatesResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonEmr/Core/Exceptions/ApiException.cs)&lt;[ListJobTemplatesError](src/AmazonEmr/Errors/ListJobTemplatesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListJobTemplatesResponse, ListJobTemplatesError&gt;&gt; ListJobTemplatesAsResult(ListJobTemplatesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1913,6 +2627,34 @@ catch (ApiException<CancelJobRunError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Jobruns.CancelJobRunAsResult(new CancelJobRunRequest
+{
+    Id = "some example string",
+    VirtualClusterId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CancelJobRunResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1931,6 +2673,8 @@ catch (ApiException<CancelJobRunError> ex)
 **OnSuccess**: <code>[CancelJobRunResponse](src/AmazonEmr/Models/CancelJobRunResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonEmr/Core/Exceptions/ApiException.cs)&lt;[CancelJobRunError](src/AmazonEmr/Errors/CancelJobRunError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CancelJobRunResponse, CancelJobRunError&gt;&gt; CancelJobRunAsResult(CancelJobRunRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1983,6 +2727,34 @@ catch (ApiException<CancelJobRunAmazonEmrJobrunsApiError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Jobruns.CancelJobRunAmazonEmrJobrunsApiAsResult(new CancelJobRunAmazonEmrJobrunsApiRequest
+{
+    ApplicationId = "some example string",
+    JobRunId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type EmrServerlessCancelJobRunResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetEmrServerlessValidationException(out var payload))
+    {
+        // TODO: Handle 'payload' of type EmrServerlessValidationException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2001,6 +2773,8 @@ catch (ApiException<CancelJobRunAmazonEmrJobrunsApiError> ex)
 **OnSuccess**: <code>[EmrServerlessCancelJobRunResponse](src/AmazonEmr/Models/EmrServerlessCancelJobRunResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonEmr/Core/Exceptions/ApiException.cs)&lt;[CancelJobRunAmazonEmrJobrunsApiError](src/AmazonEmr/Errors/CancelJobRunAmazonEmrJobrunsApiError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;EmrServerlessCancelJobRunResponse, CancelJobRunAmazonEmrJobrunsApiError&gt;&gt; CancelJobRunAmazonEmrJobrunsApiAsResult(CancelJobRunAmazonEmrJobrunsApiRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2053,6 +2827,34 @@ catch (ApiException<DescribeJobRunError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Jobruns.DescribeJobRunAsResult(new DescribeJobRunRequest
+{
+    Id = "some example string",
+    VirtualClusterId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DescribeJobRunResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetResourceNotFoundException(out var payload))
+    {
+        // TODO: Handle 'payload' of type ResourceNotFoundException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2071,6 +2873,8 @@ catch (ApiException<DescribeJobRunError> ex)
 **OnSuccess**: <code>[DescribeJobRunResponse](src/AmazonEmr/Models/DescribeJobRunResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonEmr/Core/Exceptions/ApiException.cs)&lt;[DescribeJobRunError](src/AmazonEmr/Errors/DescribeJobRunError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DescribeJobRunResponse, DescribeJobRunError&gt;&gt; DescribeJobRunAsResult(DescribeJobRunRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2123,6 +2927,34 @@ catch (ApiException<GetJobRunError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Jobruns.GetJobRunAsResult(new GetJobRunRequest
+{
+    ApplicationId = "some example string",
+    JobRunId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetJobRunResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetEmrServerlessValidationException(out var payload))
+    {
+        // TODO: Handle 'payload' of type EmrServerlessValidationException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2141,6 +2973,8 @@ catch (ApiException<GetJobRunError> ex)
 **OnSuccess**: <code>[GetJobRunResponse](src/AmazonEmr/Models/GetJobRunResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonEmr/Core/Exceptions/ApiException.cs)&lt;[GetJobRunError](src/AmazonEmr/Errors/GetJobRunError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetJobRunResponse, GetJobRunError&gt;&gt; GetJobRunAsResult(GetJobRunRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2192,6 +3026,33 @@ catch (ApiException<ListJobRunsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Jobruns.ListJobRunsAsResult(new ListJobRunsRequest
+{
+    VirtualClusterId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListJobRunsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2210,6 +3071,8 @@ catch (ApiException<ListJobRunsError> ex)
 **OnSuccess**: <code>[ListJobRunsResponse](src/AmazonEmr/Models/ListJobRunsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonEmr/Core/Exceptions/ApiException.cs)&lt;[ListJobRunsError](src/AmazonEmr/Errors/ListJobRunsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListJobRunsResponse, ListJobRunsError&gt;&gt; ListJobRunsAsResult(ListJobRunsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2261,6 +3124,33 @@ catch (ApiException<ListJobRunsAmazonEmrJobrunsApiError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Jobruns.ListJobRunsAmazonEmrJobrunsApiAsResult(new ListJobRunsAmazonEmrJobrunsApiRequest
+{
+    ApplicationId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type EmrServerlessListJobRunsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetEmrServerlessValidationException(out var payload))
+    {
+        // TODO: Handle 'payload' of type EmrServerlessValidationException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2279,6 +3169,8 @@ catch (ApiException<ListJobRunsAmazonEmrJobrunsApiError> ex)
 **OnSuccess**: <code>[EmrServerlessListJobRunsResponse](src/AmazonEmr/Models/EmrServerlessListJobRunsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonEmr/Core/Exceptions/ApiException.cs)&lt;[ListJobRunsAmazonEmrJobrunsApiError](src/AmazonEmr/Errors/ListJobRunsAmazonEmrJobrunsApiError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;EmrServerlessListJobRunsResponse, ListJobRunsAmazonEmrJobrunsApiError&gt;&gt; ListJobRunsAmazonEmrJobrunsApiAsResult(ListJobRunsAmazonEmrJobrunsApiRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2330,6 +3222,33 @@ catch (ApiException<StartJobRunError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Jobruns.StartJobRunAsResult(new StartJobRunRequest
+{
+    VirtualClusterId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type StartJobRunResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetResourceNotFoundException(out var payload))
+    {
+        // TODO: Handle 'payload' of type ResourceNotFoundException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2348,6 +3267,8 @@ catch (ApiException<StartJobRunError> ex)
 **OnSuccess**: <code>[StartJobRunResponse](src/AmazonEmr/Models/StartJobRunResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonEmr/Core/Exceptions/ApiException.cs)&lt;[StartJobRunError](src/AmazonEmr/Errors/StartJobRunError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;StartJobRunResponse, StartJobRunError&gt;&gt; StartJobRunAsResult(StartJobRunRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2399,6 +3320,33 @@ catch (ApiException<StartJobRunAmazonEmrJobrunsApiError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Jobruns.StartJobRunAmazonEmrJobrunsApiAsResult(new StartJobRunAmazonEmrJobrunsApiRequest
+{
+    ApplicationId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type EmrServerlessStartJobRunResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetEmrServerlessValidationException(out var payload))
+    {
+        // TODO: Handle 'payload' of type EmrServerlessValidationException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2417,6 +3365,8 @@ catch (ApiException<StartJobRunAmazonEmrJobrunsApiError> ex)
 **OnSuccess**: <code>[EmrServerlessStartJobRunResponse](src/AmazonEmr/Models/EmrServerlessStartJobRunResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonEmr/Core/Exceptions/ApiException.cs)&lt;[StartJobRunAmazonEmrJobrunsApiError](src/AmazonEmr/Errors/StartJobRunAmazonEmrJobrunsApiError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;EmrServerlessStartJobRunResponse, StartJobRunAmazonEmrJobrunsApiError&gt;&gt; StartJobRunAmazonEmrJobrunsApiAsResult(StartJobRunAmazonEmrJobrunsApiRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2468,6 +3418,26 @@ catch (ApiException<RawError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.ManagedScalingPolicyApi.GetManagedScalingPolicyAsResult(new GetManagedScalingPolicyRequest
+{
+    XAmzTarget = XAmzTargetAmazonEmrManagedScalingPolicyApi.ElasticMapReduceGetManagedScalingPolicy,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    // TODO: Handle 'error' of type RawError
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2486,6 +3456,8 @@ catch (ApiException<RawError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonEmr/Core/Exceptions/ApiException.cs)&lt;[RawError](src/AmazonEmr/Core/ErrorResponse/RawError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, RawError&gt;&gt; GetManagedScalingPolicyAsResult(GetManagedScalingPolicyRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2533,6 +3505,26 @@ catch (ApiException<RawError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.ManagedScalingPolicyApi.PutManagedScalingPolicyAsResult(new PutManagedScalingPolicyRequest
+{
+    XAmzTarget = XAmzTargetPutManagedScalingPolicy.ElasticMapReducePutManagedScalingPolicy,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    // TODO: Handle 'error' of type RawError
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2551,6 +3543,8 @@ catch (ApiException<RawError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonEmr/Core/Exceptions/ApiException.cs)&lt;[RawError](src/AmazonEmr/Core/ErrorResponse/RawError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, RawError&gt;&gt; PutManagedScalingPolicyAsResult(PutManagedScalingPolicyRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2598,6 +3592,27 @@ catch (ApiException<RawError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.ManagedScalingPolicyApi.RemoveManagedScalingPolicyAsResult(
+    new RemoveManagedScalingPolicyRequest
+    {
+        XAmzTarget = XAmzTargetRemoveManagedScalingPolicy.ElasticMapReduceRemoveManagedScalingPolicy,
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    // TODO: Handle 'error' of type RawError
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2616,6 +3631,8 @@ catch (ApiException<RawError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonEmr/Core/Exceptions/ApiException.cs)&lt;[RawError](src/AmazonEmr/Core/ErrorResponse/RawError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, RawError&gt;&gt; RemoveManagedScalingPolicyAsResult(RemoveManagedScalingPolicyRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2670,6 +3687,29 @@ catch (ApiException<DescribeNotebookExecutionError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.NotebookExecutionApi.DescribeNotebookExecutionAsResult(new DescribeNotebookExecutionRequest
+{
+    XAmzTarget = XAmzTargetAmazonEmrNotebookExecutionApi.ElasticMapReduceDescribeNotebookExecution,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2688,6 +3728,8 @@ catch (ApiException<DescribeNotebookExecutionError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonEmr/Core/Exceptions/ApiException.cs)&lt;[DescribeNotebookExecutionError](src/AmazonEmr/Errors/DescribeNotebookExecutionError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DescribeNotebookExecutionError&gt;&gt; DescribeNotebookExecutionAsResult(DescribeNotebookExecutionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2738,6 +3780,29 @@ catch (ApiException<ListNotebookExecutionsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.NotebookExecutionApi.ListNotebookExecutionsAsResult(new ListNotebookExecutionsRequest
+{
+    XAmzTarget = XAmzTargetListNotebookExecutions.ElasticMapReduceListNotebookExecutions,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2756,6 +3821,8 @@ catch (ApiException<ListNotebookExecutionsError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonEmr/Core/Exceptions/ApiException.cs)&lt;[ListNotebookExecutionsError](src/AmazonEmr/Errors/ListNotebookExecutionsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, ListNotebookExecutionsError&gt;&gt; ListNotebookExecutionsAsResult(ListNotebookExecutionsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2806,6 +3873,29 @@ catch (ApiException<StartNotebookExecutionError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.NotebookExecutionApi.StartNotebookExecutionAsResult(new StartNotebookExecutionRequest
+{
+    XAmzTarget = XAmzTargetStartNotebookExecution.ElasticMapReduceStartNotebookExecution,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2824,6 +3914,8 @@ catch (ApiException<StartNotebookExecutionError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonEmr/Core/Exceptions/ApiException.cs)&lt;[StartNotebookExecutionError](src/AmazonEmr/Errors/StartNotebookExecutionError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, StartNotebookExecutionError&gt;&gt; StartNotebookExecutionAsResult(StartNotebookExecutionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2874,6 +3966,29 @@ catch (ApiException<StopNotebookExecutionError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.NotebookExecutionApi.StopNotebookExecutionAsResult(new StopNotebookExecutionRequest
+{
+    XAmzTarget = XAmzTargetStopNotebookExecution.ElasticMapReduceStopNotebookExecution,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2892,6 +4007,8 @@ catch (ApiException<StopNotebookExecutionError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonEmr/Core/Exceptions/ApiException.cs)&lt;[StopNotebookExecutionError](src/AmazonEmr/Errors/StopNotebookExecutionError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, StopNotebookExecutionError&gt;&gt; StopNotebookExecutionAsResult(StopNotebookExecutionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2946,6 +4063,29 @@ catch (ApiException<AddJobFlowStepsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.AddJobFlowStepsAsResult(new AddJobFlowStepsRequest
+{
+    XAmzTarget = XAmzTargetAddJobFlowSteps.ElasticMapReduceAddJobFlowSteps,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2964,6 +4104,8 @@ catch (ApiException<AddJobFlowStepsError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonEmr/Core/Exceptions/ApiException.cs)&lt;[AddJobFlowStepsError](src/AmazonEmr/Errors/AddJobFlowStepsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, AddJobFlowStepsError&gt;&gt; AddJobFlowStepsAsResult(AddJobFlowStepsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3011,6 +4153,29 @@ catch (ApiException<AddTagsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.AddTagsAsResult(new AddTagsRequest
+{
+    XAmzTarget = XAmzTargetAddTags.ElasticMapReduceAddTags,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3029,6 +4194,8 @@ catch (ApiException<AddTagsError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonEmr/Core/Exceptions/ApiException.cs)&lt;[AddTagsError](src/AmazonEmr/Errors/AddTagsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, AddTagsError&gt;&gt; AddTagsAsResult(AddTagsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3079,6 +4246,29 @@ catch (ApiException<CreatePersistentAppUiError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.CreatePersistentAppUiAsResult(new CreatePersistentAppUiRequest
+{
+    XAmzTarget = XAmzTargetCreatePersistentAppUi.ElasticMapReduceCreatePersistentAppUi,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3097,6 +4287,8 @@ catch (ApiException<CreatePersistentAppUiError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonEmr/Core/Exceptions/ApiException.cs)&lt;[CreatePersistentAppUiError](src/AmazonEmr/Errors/CreatePersistentAppUiError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, CreatePersistentAppUiError&gt;&gt; CreatePersistentAppUiAsResult(CreatePersistentAppUiRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3147,6 +4339,29 @@ catch (ApiException<DescribeJobFlowsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.DescribeJobFlowsAsResult(new DescribeJobFlowsRequest
+{
+    XAmzTarget = XAmzTargetDescribeJobFlows.ElasticMapReduceDescribeJobFlows,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3165,6 +4380,8 @@ catch (ApiException<DescribeJobFlowsError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonEmr/Core/Exceptions/ApiException.cs)&lt;[DescribeJobFlowsError](src/AmazonEmr/Errors/DescribeJobFlowsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DescribeJobFlowsError&gt;&gt; DescribeJobFlowsAsResult(DescribeJobFlowsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3215,6 +4432,29 @@ catch (ApiException<DescribePersistentAppUiError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.DescribePersistentAppUiAsResult(new DescribePersistentAppUiRequest
+{
+    XAmzTarget = XAmzTargetDescribePersistentAppUi.ElasticMapReduceDescribePersistentAppUi,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3233,6 +4473,8 @@ catch (ApiException<DescribePersistentAppUiError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonEmr/Core/Exceptions/ApiException.cs)&lt;[DescribePersistentAppUiError](src/AmazonEmr/Errors/DescribePersistentAppUiError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DescribePersistentAppUiError&gt;&gt; DescribePersistentAppUiAsResult(DescribePersistentAppUiRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3283,6 +4525,29 @@ catch (ApiException<DescribeReleaseLabelError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.DescribeReleaseLabelAsResult(new DescribeReleaseLabelRequest
+{
+    XAmzTarget = XAmzTargetDescribeReleaseLabel.ElasticMapReduceDescribeReleaseLabel,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3301,6 +4566,8 @@ catch (ApiException<DescribeReleaseLabelError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonEmr/Core/Exceptions/ApiException.cs)&lt;[DescribeReleaseLabelError](src/AmazonEmr/Errors/DescribeReleaseLabelError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DescribeReleaseLabelError&gt;&gt; DescribeReleaseLabelAsResult(DescribeReleaseLabelRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3351,6 +4618,30 @@ catch (ApiException<GetBlockPublicAccessConfigurationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.GetBlockPublicAccessConfigurationAsResult(
+    new GetBlockPublicAccessConfigurationRequest
+    {
+        XAmzTarget = XAmzTargetGetBlockPublicAccessConfiguration.ElasticMapReduceGetBlockPublicAccessConfiguration,
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3369,6 +4660,8 @@ catch (ApiException<GetBlockPublicAccessConfigurationError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonEmr/Core/Exceptions/ApiException.cs)&lt;[GetBlockPublicAccessConfigurationError](src/AmazonEmr/Errors/GetBlockPublicAccessConfigurationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, GetBlockPublicAccessConfigurationError&gt;&gt; GetBlockPublicAccessConfigurationAsResult(GetBlockPublicAccessConfigurationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3419,6 +4712,29 @@ catch (ApiException<GetClusterSessionCredentialsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.GetClusterSessionCredentialsAsResult(new GetClusterSessionCredentialsRequest
+{
+    XAmzTarget = XAmzTargetGetClusterSessionCredentials.ElasticMapReduceGetClusterSessionCredentials,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3437,6 +4753,8 @@ catch (ApiException<GetClusterSessionCredentialsError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonEmr/Core/Exceptions/ApiException.cs)&lt;[GetClusterSessionCredentialsError](src/AmazonEmr/Errors/GetClusterSessionCredentialsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, GetClusterSessionCredentialsError&gt;&gt; GetClusterSessionCredentialsAsResult(GetClusterSessionCredentialsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3489,6 +4807,34 @@ catch (ApiException<GetDashboardForJobRunError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.GetDashboardForJobRunAsResult(new GetDashboardForJobRunRequest
+{
+    ApplicationId = "some example string",
+    JobRunId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetDashboardForJobRunResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetEmrServerlessValidationException(out var payload))
+    {
+        // TODO: Handle 'payload' of type EmrServerlessValidationException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3507,6 +4853,8 @@ catch (ApiException<GetDashboardForJobRunError> ex)
 **OnSuccess**: <code>[GetDashboardForJobRunResponse](src/AmazonEmr/Models/GetDashboardForJobRunResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonEmr/Core/Exceptions/ApiException.cs)&lt;[GetDashboardForJobRunError](src/AmazonEmr/Errors/GetDashboardForJobRunError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetDashboardForJobRunResponse, GetDashboardForJobRunError&gt;&gt; GetDashboardForJobRunAsResult(GetDashboardForJobRunRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3560,6 +4908,35 @@ catch (ApiException<GetManagedEndpointSessionCredentialsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.GetManagedEndpointSessionCredentialsAsResult(
+    new GetManagedEndpointSessionCredentialsRequest
+    {
+        EndpointIdentifier = "some example string",
+        VirtualClusterIdentifier = "some example string",
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetManagedEndpointSessionCredentialsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetRequestThrottledException(out var payload))
+    {
+        // TODO: Handle 'payload' of type RequestThrottledException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3578,6 +4955,8 @@ catch (ApiException<GetManagedEndpointSessionCredentialsError> ex)
 **OnSuccess**: <code>[GetManagedEndpointSessionCredentialsResponse](src/AmazonEmr/Models/GetManagedEndpointSessionCredentialsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonEmr/Core/Exceptions/ApiException.cs)&lt;[GetManagedEndpointSessionCredentialsError](src/AmazonEmr/Errors/GetManagedEndpointSessionCredentialsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetManagedEndpointSessionCredentialsResponse, GetManagedEndpointSessionCredentialsError&gt;&gt; GetManagedEndpointSessionCredentialsAsResult(GetManagedEndpointSessionCredentialsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3628,6 +5007,29 @@ catch (ApiException<GetOnClusterAppUiPresignedUrlError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.GetOnClusterAppUiPresignedUrlAsResult(new GetOnClusterAppUiPresignedUrlRequest
+{
+    XAmzTarget = XAmzTargetAmazonEmrOperationsApi.ElasticMapReduceGetOnClusterAppUiPresignedUrl,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3646,6 +5048,8 @@ catch (ApiException<GetOnClusterAppUiPresignedUrlError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonEmr/Core/Exceptions/ApiException.cs)&lt;[GetOnClusterAppUiPresignedUrlError](src/AmazonEmr/Errors/GetOnClusterAppUiPresignedUrlError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, GetOnClusterAppUiPresignedUrlError&gt;&gt; GetOnClusterAppUiPresignedUrlAsResult(GetOnClusterAppUiPresignedUrlRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3696,6 +5100,29 @@ catch (ApiException<GetPersistentAppUiPresignedUrlError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.GetPersistentAppUiPresignedUrlAsResult(new GetPersistentAppUiPresignedUrlRequest
+{
+    XAmzTarget = XAmzTargetGetPersistentAppUiPresignedUrl.ElasticMapReduceGetPersistentAppUiPresignedUrl,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3714,6 +5141,8 @@ catch (ApiException<GetPersistentAppUiPresignedUrlError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonEmr/Core/Exceptions/ApiException.cs)&lt;[GetPersistentAppUiPresignedUrlError](src/AmazonEmr/Errors/GetPersistentAppUiPresignedUrlError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, GetPersistentAppUiPresignedUrlError&gt;&gt; GetPersistentAppUiPresignedUrlAsResult(GetPersistentAppUiPresignedUrlRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3767,6 +5196,35 @@ catch (ApiException<GetResourceDashboardError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.GetResourceDashboardAsResult(new GetResourceDashboardRequest
+{
+    ApplicationId = "some example string",
+    ResourceId = "some example string",
+    ResourceType = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetResourceDashboardResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetEmrServerlessValidationException(out var payload))
+    {
+        // TODO: Handle 'payload' of type EmrServerlessValidationException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3785,6 +5243,8 @@ catch (ApiException<GetResourceDashboardError> ex)
 **OnSuccess**: <code>[GetResourceDashboardResponse](src/AmazonEmr/Models/GetResourceDashboardResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonEmr/Core/Exceptions/ApiException.cs)&lt;[GetResourceDashboardError](src/AmazonEmr/Errors/GetResourceDashboardError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetResourceDashboardResponse, GetResourceDashboardError&gt;&gt; GetResourceDashboardAsResult(GetResourceDashboardRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3835,6 +5295,29 @@ catch (ApiException<GetSessionEndpoint2Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.GetSessionEndpoint2AsResult(new GetSessionEndpoint2Request
+{
+    XAmzTarget = XAmzTargetGetSessionEndpoint.ElasticMapReduceGetSessionEndpoint,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3853,6 +5336,8 @@ catch (ApiException<GetSessionEndpoint2Error> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonEmr/Core/Exceptions/ApiException.cs)&lt;[GetSessionEndpoint2Error](src/AmazonEmr/Errors/GetSessionEndpoint2Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, GetSessionEndpoint2Error&gt;&gt; GetSessionEndpoint2AsResult(GetSessionEndpoint2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3906,6 +5391,35 @@ catch (ApiException<GetSessionEndpointAmazonEmrOperationsApiError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.GetSessionEndpointAmazonEmrOperationsApiAsResult(
+    new GetSessionEndpointAmazonEmrOperationsApiRequest
+    {
+        ApplicationId = "some example string",
+        SessionId = "some example string",
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetSessionEndpointResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetEmrServerlessValidationException(out var payload))
+    {
+        // TODO: Handle 'payload' of type EmrServerlessValidationException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3924,6 +5438,8 @@ catch (ApiException<GetSessionEndpointAmazonEmrOperationsApiError> ex)
 **OnSuccess**: <code>[GetSessionEndpointResponse](src/AmazonEmr/Models/GetSessionEndpointResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonEmr/Core/Exceptions/ApiException.cs)&lt;[GetSessionEndpointAmazonEmrOperationsApiError](src/AmazonEmr/Errors/GetSessionEndpointAmazonEmrOperationsApiError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetSessionEndpointResponse, GetSessionEndpointAmazonEmrOperationsApiError&gt;&gt; GetSessionEndpointAmazonEmrOperationsApiAsResult(GetSessionEndpointAmazonEmrOperationsApiRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3974,6 +5490,29 @@ catch (ApiException<ListBootstrapActionsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.ListBootstrapActionsAsResult(new ListBootstrapActionsRequest
+{
+    XAmzTarget = XAmzTargetListBootstrapActions.ElasticMapReduceListBootstrapActions,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3992,6 +5531,8 @@ catch (ApiException<ListBootstrapActionsError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonEmr/Core/Exceptions/ApiException.cs)&lt;[ListBootstrapActionsError](src/AmazonEmr/Errors/ListBootstrapActionsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, ListBootstrapActionsError&gt;&gt; ListBootstrapActionsAsResult(ListBootstrapActionsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4042,6 +5583,29 @@ catch (ApiException<ListInstancesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.ListInstancesAsResult(new ListInstancesRequest
+{
+    XAmzTarget = XAmzTargetListInstances.ElasticMapReduceListInstances,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4060,6 +5624,8 @@ catch (ApiException<ListInstancesError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonEmr/Core/Exceptions/ApiException.cs)&lt;[ListInstancesError](src/AmazonEmr/Errors/ListInstancesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, ListInstancesError&gt;&gt; ListInstancesAsResult(ListInstancesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4112,6 +5678,34 @@ catch (ApiException<ListJobRunAttemptsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.ListJobRunAttemptsAsResult(new ListJobRunAttemptsRequest
+{
+    ApplicationId = "some example string",
+    JobRunId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListJobRunAttemptsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetEmrServerlessValidationException(out var payload))
+    {
+        // TODO: Handle 'payload' of type EmrServerlessValidationException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4130,6 +5724,8 @@ catch (ApiException<ListJobRunAttemptsError> ex)
 **OnSuccess**: <code>[ListJobRunAttemptsResponse](src/AmazonEmr/Models/ListJobRunAttemptsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonEmr/Core/Exceptions/ApiException.cs)&lt;[ListJobRunAttemptsError](src/AmazonEmr/Errors/ListJobRunAttemptsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListJobRunAttemptsResponse, ListJobRunAttemptsError&gt;&gt; ListJobRunAttemptsAsResult(ListJobRunAttemptsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4180,6 +5776,29 @@ catch (ApiException<ListReleaseLabelsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.ListReleaseLabelsAsResult(new ListReleaseLabelsRequest
+{
+    XAmzTarget = XAmzTargetListReleaseLabels.ElasticMapReduceListReleaseLabels,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4198,6 +5817,8 @@ catch (ApiException<ListReleaseLabelsError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonEmr/Core/Exceptions/ApiException.cs)&lt;[ListReleaseLabelsError](src/AmazonEmr/Errors/ListReleaseLabelsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, ListReleaseLabelsError&gt;&gt; ListReleaseLabelsAsResult(ListReleaseLabelsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4248,6 +5869,29 @@ catch (ApiException<ListSupportedInstanceTypesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.ListSupportedInstanceTypesAsResult(new ListSupportedInstanceTypesRequest
+{
+    XAmzTarget = XAmzTargetListSupportedInstanceTypes.ElasticMapReduceListSupportedInstanceTypes,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4266,6 +5910,8 @@ catch (ApiException<ListSupportedInstanceTypesError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonEmr/Core/Exceptions/ApiException.cs)&lt;[ListSupportedInstanceTypesError](src/AmazonEmr/Errors/ListSupportedInstanceTypesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, ListSupportedInstanceTypesError&gt;&gt; ListSupportedInstanceTypesAsResult(ListSupportedInstanceTypesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4313,6 +5959,26 @@ catch (ApiException<RawError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.PutAutoScalingPolicyAsResult(new PutAutoScalingPolicyRequest
+{
+    XAmzTarget = XAmzTargetPutAutoScalingPolicy.ElasticMapReducePutAutoScalingPolicy,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    // TODO: Handle 'error' of type RawError
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4331,6 +5997,8 @@ catch (ApiException<RawError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonEmr/Core/Exceptions/ApiException.cs)&lt;[RawError](src/AmazonEmr/Core/ErrorResponse/RawError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, RawError&gt;&gt; PutAutoScalingPolicyAsResult(PutAutoScalingPolicyRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4381,6 +6049,30 @@ catch (ApiException<PutBlockPublicAccessConfigurationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.PutBlockPublicAccessConfigurationAsResult(
+    new PutBlockPublicAccessConfigurationRequest
+    {
+        XAmzTarget = XAmzTargetPutBlockPublicAccessConfiguration.ElasticMapReducePutBlockPublicAccessConfiguration,
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4399,6 +6091,8 @@ catch (ApiException<PutBlockPublicAccessConfigurationError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonEmr/Core/Exceptions/ApiException.cs)&lt;[PutBlockPublicAccessConfigurationError](src/AmazonEmr/Errors/PutBlockPublicAccessConfigurationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, PutBlockPublicAccessConfigurationError&gt;&gt; PutBlockPublicAccessConfigurationAsResult(PutBlockPublicAccessConfigurationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4446,6 +6140,26 @@ catch (ApiException<RawError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.RemoveAutoScalingPolicyAsResult(new RemoveAutoScalingPolicyRequest
+{
+    XAmzTarget = XAmzTargetRemoveAutoScalingPolicy.ElasticMapReduceRemoveAutoScalingPolicy,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    // TODO: Handle 'error' of type RawError
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4464,6 +6178,8 @@ catch (ApiException<RawError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonEmr/Core/Exceptions/ApiException.cs)&lt;[RawError](src/AmazonEmr/Core/ErrorResponse/RawError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, RawError&gt;&gt; RemoveAutoScalingPolicyAsResult(RemoveAutoScalingPolicyRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4514,6 +6230,29 @@ catch (ApiException<RemoveTagsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.RemoveTagsAsResult(new RemoveTagsRequest
+{
+    XAmzTarget = XAmzTargetRemoveTags.ElasticMapReduceRemoveTags,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4532,6 +6271,8 @@ catch (ApiException<RemoveTagsError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonEmr/Core/Exceptions/ApiException.cs)&lt;[RemoveTagsError](src/AmazonEmr/Errors/RemoveTagsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, RemoveTagsError&gt;&gt; RemoveTagsAsResult(RemoveTagsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4582,6 +6323,29 @@ catch (ApiException<RunJobFlow2Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.RunJobFlow2AsResult(new RunJobFlow2Request
+{
+    XAmzTarget = XAmzTargetRunJobFlow.ElasticMapReduceRunJobFlow,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4600,6 +6364,8 @@ catch (ApiException<RunJobFlow2Error> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonEmr/Core/Exceptions/ApiException.cs)&lt;[RunJobFlow2Error](src/AmazonEmr/Errors/RunJobFlow2Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, RunJobFlow2Error&gt;&gt; RunJobFlow2AsResult(RunJobFlow2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4650,6 +6416,29 @@ catch (ApiException<SetKeepJobFlowAliveWhenNoStepsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.SetKeepJobFlowAliveWhenNoStepsAsResult(new SetKeepJobFlowAliveWhenNoStepsRequest
+{
+    XAmzTarget = XAmzTargetSetKeepJobFlowAliveWhenNoSteps.ElasticMapReduceSetKeepJobFlowAliveWhenNoSteps,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4668,6 +6457,8 @@ catch (ApiException<SetKeepJobFlowAliveWhenNoStepsError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonEmr/Core/Exceptions/ApiException.cs)&lt;[SetKeepJobFlowAliveWhenNoStepsError](src/AmazonEmr/Errors/SetKeepJobFlowAliveWhenNoStepsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, SetKeepJobFlowAliveWhenNoStepsError&gt;&gt; SetKeepJobFlowAliveWhenNoStepsAsResult(SetKeepJobFlowAliveWhenNoStepsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4718,6 +6509,29 @@ catch (ApiException<SetTerminationProtectionError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.SetTerminationProtectionAsResult(new SetTerminationProtectionRequest
+{
+    XAmzTarget = XAmzTargetSetTerminationProtection.ElasticMapReduceSetTerminationProtection,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4736,6 +6550,8 @@ catch (ApiException<SetTerminationProtectionError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonEmr/Core/Exceptions/ApiException.cs)&lt;[SetTerminationProtectionError](src/AmazonEmr/Errors/SetTerminationProtectionError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, SetTerminationProtectionError&gt;&gt; SetTerminationProtectionAsResult(SetTerminationProtectionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4786,6 +6602,29 @@ catch (ApiException<SetUnhealthyNodeReplacementError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.SetUnhealthyNodeReplacementAsResult(new SetUnhealthyNodeReplacementRequest
+{
+    XAmzTarget = XAmzTargetSetUnhealthyNodeReplacement.ElasticMapReduceSetUnhealthyNodeReplacement,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4804,6 +6643,8 @@ catch (ApiException<SetUnhealthyNodeReplacementError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonEmr/Core/Exceptions/ApiException.cs)&lt;[SetUnhealthyNodeReplacementError](src/AmazonEmr/Errors/SetUnhealthyNodeReplacementError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, SetUnhealthyNodeReplacementError&gt;&gt; SetUnhealthyNodeReplacementAsResult(SetUnhealthyNodeReplacementRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4854,6 +6695,29 @@ catch (ApiException<SetVisibleToAllUsersError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.SetVisibleToAllUsersAsResult(new SetVisibleToAllUsersRequest
+{
+    XAmzTarget = XAmzTargetSetVisibleToAllUsers.ElasticMapReduceSetVisibleToAllUsers,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4872,6 +6736,8 @@ catch (ApiException<SetVisibleToAllUsersError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonEmr/Core/Exceptions/ApiException.cs)&lt;[SetVisibleToAllUsersError](src/AmazonEmr/Errors/SetVisibleToAllUsersError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, SetVisibleToAllUsersError&gt;&gt; SetVisibleToAllUsersAsResult(SetVisibleToAllUsersRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4923,6 +6789,33 @@ catch (ApiException<StartApplicationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.StartApplicationAsResult(new StartApplicationRequest
+{
+    ApplicationId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetEmrServerlessValidationException(out var payload))
+    {
+        // TODO: Handle 'payload' of type EmrServerlessValidationException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4941,6 +6834,8 @@ catch (ApiException<StartApplicationError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonEmr/Core/Exceptions/ApiException.cs)&lt;[StartApplicationError](src/AmazonEmr/Errors/StartApplicationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, StartApplicationError&gt;&gt; StartApplicationAsResult(StartApplicationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4992,6 +6887,33 @@ catch (ApiException<StopApplicationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.StopApplicationAsResult(new StopApplicationRequest
+{
+    ApplicationId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetEmrServerlessValidationException(out var payload))
+    {
+        // TODO: Handle 'payload' of type EmrServerlessValidationException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5010,6 +6932,8 @@ catch (ApiException<StopApplicationError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonEmr/Core/Exceptions/ApiException.cs)&lt;[StopApplicationError](src/AmazonEmr/Errors/StopApplicationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, StopApplicationError&gt;&gt; StopApplicationAsResult(StopApplicationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5060,6 +6984,29 @@ catch (ApiException<TerminateJobFlowsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.TerminateJobFlowsAsResult(new TerminateJobFlowsRequest
+{
+    XAmzTarget = XAmzTargetTerminateJobFlows.ElasticMapReduceTerminateJobFlows,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5078,6 +7025,8 @@ catch (ApiException<TerminateJobFlowsError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonEmr/Core/Exceptions/ApiException.cs)&lt;[TerminateJobFlowsError](src/AmazonEmr/Errors/TerminateJobFlowsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, TerminateJobFlowsError&gt;&gt; TerminateJobFlowsAsResult(TerminateJobFlowsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5128,6 +7077,29 @@ catch (ApiException<TerminateSessionError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.TerminateSessionAsResult(new TerminateSessionRequest
+{
+    XAmzTarget = XAmzTargetTerminateSession.ElasticMapReduceTerminateSession,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5146,6 +7118,8 @@ catch (ApiException<TerminateSessionError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonEmr/Core/Exceptions/ApiException.cs)&lt;[TerminateSessionError](src/AmazonEmr/Errors/TerminateSessionError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, TerminateSessionError&gt;&gt; TerminateSessionAsResult(TerminateSessionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5200,6 +7174,30 @@ catch (ApiException<CreateSecurityConfigurationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.SecurityConfigurationApi.CreateSecurityConfigurationAsResult(
+    new CreateSecurityConfigurationRequest
+    {
+        XAmzTarget = XAmzTargetAmazonEmrSecurityConfigurationApi.ElasticMapReduceCreateSecurityConfiguration,
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5218,6 +7216,8 @@ catch (ApiException<CreateSecurityConfigurationError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonEmr/Core/Exceptions/ApiException.cs)&lt;[CreateSecurityConfigurationError](src/AmazonEmr/Errors/CreateSecurityConfigurationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, CreateSecurityConfigurationError&gt;&gt; CreateSecurityConfigurationAsResult(CreateSecurityConfigurationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5267,6 +7267,31 @@ catch (ApiException<CreateSecurityConfigurationAmazonEmrSecurityConfigurationApi
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.SecurityConfigurationApi.CreateSecurityConfigurationAmazonEmrSecurityConfigurationApiAsResult(
+    new CreateSecurityConfigurationAmazonEmrSecurityConfigurationApiRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CreateSecurityConfigurationResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5285,6 +7310,8 @@ catch (ApiException<CreateSecurityConfigurationAmazonEmrSecurityConfigurationApi
 **OnSuccess**: <code>[CreateSecurityConfigurationResponse](src/AmazonEmr/Models/CreateSecurityConfigurationResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonEmr/Core/Exceptions/ApiException.cs)&lt;[CreateSecurityConfigurationAmazonEmrSecurityConfigurationApiError](src/AmazonEmr/Errors/CreateSecurityConfigurationAmazonEmrSecurityConfigurationApiError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CreateSecurityConfigurationResponse, CreateSecurityConfigurationAmazonEmrSecurityConfigurationApiError&gt;&gt; CreateSecurityConfigurationAmazonEmrSecurityConfigurationApiAsResult(CreateSecurityConfigurationAmazonEmrSecurityConfigurationApiRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5335,6 +7362,30 @@ catch (ApiException<DeleteSecurityConfigurationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.SecurityConfigurationApi.DeleteSecurityConfigurationAsResult(
+    new DeleteSecurityConfigurationRequest
+    {
+        XAmzTarget = XAmzTargetDeleteSecurityConfiguration.ElasticMapReduceDeleteSecurityConfiguration,
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5353,6 +7404,8 @@ catch (ApiException<DeleteSecurityConfigurationError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonEmr/Core/Exceptions/ApiException.cs)&lt;[DeleteSecurityConfigurationError](src/AmazonEmr/Errors/DeleteSecurityConfigurationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DeleteSecurityConfigurationError&gt;&gt; DeleteSecurityConfigurationAsResult(DeleteSecurityConfigurationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5402,6 +7455,31 @@ catch (ApiException<DeleteSecurityConfigurationAmazonEmrSecurityConfigurationApi
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.SecurityConfigurationApi.DeleteSecurityConfigurationAmazonEmrSecurityConfigurationApiAsResult(
+    new DeleteSecurityConfigurationAmazonEmrSecurityConfigurationApiRequest { Id = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DeleteSecurityConfigurationResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5420,6 +7498,8 @@ catch (ApiException<DeleteSecurityConfigurationAmazonEmrSecurityConfigurationApi
 **OnSuccess**: <code>[DeleteSecurityConfigurationResponse](src/AmazonEmr/Models/DeleteSecurityConfigurationResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonEmr/Core/Exceptions/ApiException.cs)&lt;[DeleteSecurityConfigurationAmazonEmrSecurityConfigurationApiError](src/AmazonEmr/Errors/DeleteSecurityConfigurationAmazonEmrSecurityConfigurationApiError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DeleteSecurityConfigurationResponse, DeleteSecurityConfigurationAmazonEmrSecurityConfigurationApiError&gt;&gt; DeleteSecurityConfigurationAmazonEmrSecurityConfigurationApiAsResult(DeleteSecurityConfigurationAmazonEmrSecurityConfigurationApiRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5470,6 +7550,30 @@ catch (ApiException<DescribeSecurityConfigurationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.SecurityConfigurationApi.DescribeSecurityConfigurationAsResult(
+    new DescribeSecurityConfigurationRequest
+    {
+        XAmzTarget = XAmzTargetDescribeSecurityConfiguration.ElasticMapReduceDescribeSecurityConfiguration,
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5488,6 +7592,8 @@ catch (ApiException<DescribeSecurityConfigurationError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonEmr/Core/Exceptions/ApiException.cs)&lt;[DescribeSecurityConfigurationError](src/AmazonEmr/Errors/DescribeSecurityConfigurationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DescribeSecurityConfigurationError&gt;&gt; DescribeSecurityConfigurationAsResult(DescribeSecurityConfigurationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5537,6 +7643,31 @@ catch (ApiException<DescribeSecurityConfigurationAmazonEmrSecurityConfigurationA
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.SecurityConfigurationApi.DescribeSecurityConfigurationAmazonEmrSecurityConfigurationApiAsResult(
+    new DescribeSecurityConfigurationAmazonEmrSecurityConfigurationApiRequest { Id = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DescribeSecurityConfigurationResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetResourceNotFoundException(out var payload))
+    {
+        // TODO: Handle 'payload' of type ResourceNotFoundException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5555,6 +7686,8 @@ catch (ApiException<DescribeSecurityConfigurationAmazonEmrSecurityConfigurationA
 **OnSuccess**: <code>[DescribeSecurityConfigurationResponse](src/AmazonEmr/Models/DescribeSecurityConfigurationResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonEmr/Core/Exceptions/ApiException.cs)&lt;[DescribeSecurityConfigurationAmazonEmrSecurityConfigurationApiError](src/AmazonEmr/Errors/DescribeSecurityConfigurationAmazonEmrSecurityConfigurationApiError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DescribeSecurityConfigurationResponse, DescribeSecurityConfigurationAmazonEmrSecurityConfigurationApiError&gt;&gt; DescribeSecurityConfigurationAmazonEmrSecurityConfigurationApiAsResult(DescribeSecurityConfigurationAmazonEmrSecurityConfigurationApiRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5605,6 +7738,30 @@ catch (ApiException<ListSecurityConfigurationsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.SecurityConfigurationApi.ListSecurityConfigurationsAsResult(
+    new ListSecurityConfigurationsRequest
+    {
+        XAmzTarget = XAmzTargetListSecurityConfigurations.ElasticMapReduceListSecurityConfigurations,
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5623,6 +7780,8 @@ catch (ApiException<ListSecurityConfigurationsError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonEmr/Core/Exceptions/ApiException.cs)&lt;[ListSecurityConfigurationsError](src/AmazonEmr/Errors/ListSecurityConfigurationsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, ListSecurityConfigurationsError&gt;&gt; ListSecurityConfigurationsAsResult(ListSecurityConfigurationsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5672,6 +7831,31 @@ catch (ApiException<ListSecurityConfigurationsAmazonEmrSecurityConfigurationApiE
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.SecurityConfigurationApi.ListSecurityConfigurationsAmazonEmrSecurityConfigurationApiAsResult(
+    new ListSecurityConfigurationsAmazonEmrSecurityConfigurationApiRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListSecurityConfigurationsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5690,6 +7874,8 @@ catch (ApiException<ListSecurityConfigurationsAmazonEmrSecurityConfigurationApiE
 **OnSuccess**: <code>[ListSecurityConfigurationsResponse](src/AmazonEmr/Models/ListSecurityConfigurationsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonEmr/Core/Exceptions/ApiException.cs)&lt;[ListSecurityConfigurationsAmazonEmrSecurityConfigurationApiError](src/AmazonEmr/Errors/ListSecurityConfigurationsAmazonEmrSecurityConfigurationApiError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListSecurityConfigurationsResponse, ListSecurityConfigurationsAmazonEmrSecurityConfigurationApiError&gt;&gt; ListSecurityConfigurationsAmazonEmrSecurityConfigurationApiAsResult(ListSecurityConfigurationsAmazonEmrSecurityConfigurationApiRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5744,6 +7930,29 @@ catch (ApiException<GetSessionError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.SessionApi.GetSessionAsResult(new GetSessionRequest
+{
+    XAmzTarget = XAmzTargetAmazonEmrSessionApi.ElasticMapReduceGetSession,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5762,6 +7971,8 @@ catch (ApiException<GetSessionError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonEmr/Core/Exceptions/ApiException.cs)&lt;[GetSessionError](src/AmazonEmr/Errors/GetSessionError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, GetSessionError&gt;&gt; GetSessionAsResult(GetSessionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5814,6 +8025,34 @@ catch (ApiException<GetSessionAmazonEmrSessionApiError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.SessionApi.GetSessionAmazonEmrSessionApiAsResult(new GetSessionAmazonEmrSessionApiRequest
+{
+    ApplicationId = "some example string",
+    SessionId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetSessionResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetEmrServerlessValidationException(out var payload))
+    {
+        // TODO: Handle 'payload' of type EmrServerlessValidationException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5832,6 +8071,8 @@ catch (ApiException<GetSessionAmazonEmrSessionApiError> ex)
 **OnSuccess**: <code>[GetSessionResponse](src/AmazonEmr/Models/GetSessionResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonEmr/Core/Exceptions/ApiException.cs)&lt;[GetSessionAmazonEmrSessionApiError](src/AmazonEmr/Errors/GetSessionAmazonEmrSessionApiError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetSessionResponse, GetSessionAmazonEmrSessionApiError&gt;&gt; GetSessionAmazonEmrSessionApiAsResult(GetSessionAmazonEmrSessionApiRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5882,6 +8123,29 @@ catch (ApiException<ListSessionsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.SessionApi.ListSessionsAsResult(new ListSessionsRequest
+{
+    XAmzTarget = XAmzTargetListSessions.ElasticMapReduceListSessions,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5900,6 +8164,8 @@ catch (ApiException<ListSessionsError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonEmr/Core/Exceptions/ApiException.cs)&lt;[ListSessionsError](src/AmazonEmr/Errors/ListSessionsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, ListSessionsError&gt;&gt; ListSessionsAsResult(ListSessionsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5951,6 +8217,33 @@ catch (ApiException<ListSessionsAmazonEmrSessionApiError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.SessionApi.ListSessionsAmazonEmrSessionApiAsResult(new ListSessionsAmazonEmrSessionApiRequest
+{
+    ApplicationId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListSessionsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetEmrServerlessValidationException(out var payload))
+    {
+        // TODO: Handle 'payload' of type EmrServerlessValidationException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5969,6 +8262,8 @@ catch (ApiException<ListSessionsAmazonEmrSessionApiError> ex)
 **OnSuccess**: <code>[ListSessionsResponse](src/AmazonEmr/Models/ListSessionsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonEmr/Core/Exceptions/ApiException.cs)&lt;[ListSessionsAmazonEmrSessionApiError](src/AmazonEmr/Errors/ListSessionsAmazonEmrSessionApiError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListSessionsResponse, ListSessionsAmazonEmrSessionApiError&gt;&gt; ListSessionsAmazonEmrSessionApiAsResult(ListSessionsAmazonEmrSessionApiRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -6019,6 +8314,29 @@ catch (ApiException<StartSessionError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.SessionApi.StartSessionAsResult(new StartSessionRequest
+{
+    XAmzTarget = XAmzTargetStartSession.ElasticMapReduceStartSession,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -6037,6 +8355,8 @@ catch (ApiException<StartSessionError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonEmr/Core/Exceptions/ApiException.cs)&lt;[StartSessionError](src/AmazonEmr/Errors/StartSessionError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, StartSessionError&gt;&gt; StartSessionAsResult(StartSessionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -6088,6 +8408,33 @@ catch (ApiException<StartSessionAmazonEmrSessionApiError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.SessionApi.StartSessionAmazonEmrSessionApiAsResult(new StartSessionAmazonEmrSessionApiRequest
+{
+    ApplicationId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type StartSessionResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetEmrServerlessValidationException(out var payload))
+    {
+        // TODO: Handle 'payload' of type EmrServerlessValidationException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -6106,6 +8453,8 @@ catch (ApiException<StartSessionAmazonEmrSessionApiError> ex)
 **OnSuccess**: <code>[StartSessionResponse](src/AmazonEmr/Models/StartSessionResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonEmr/Core/Exceptions/ApiException.cs)&lt;[StartSessionAmazonEmrSessionApiError](src/AmazonEmr/Errors/StartSessionAmazonEmrSessionApiError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;StartSessionResponse, StartSessionAmazonEmrSessionApiError&gt;&gt; StartSessionAmazonEmrSessionApiAsResult(StartSessionAmazonEmrSessionApiRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -6158,6 +8507,34 @@ catch (ApiException<TerminateSession2Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.SessionApi.TerminateSession2AsResult(new TerminateSession2Request
+{
+    ApplicationId = "some example string",
+    SessionId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type TerminateSessionResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetEmrServerlessValidationException(out var payload))
+    {
+        // TODO: Handle 'payload' of type EmrServerlessValidationException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -6176,6 +8553,8 @@ catch (ApiException<TerminateSession2Error> ex)
 **OnSuccess**: <code>[TerminateSessionResponse](src/AmazonEmr/Models/TerminateSessionResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonEmr/Core/Exceptions/ApiException.cs)&lt;[TerminateSession2Error](src/AmazonEmr/Errors/TerminateSession2Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;TerminateSessionResponse, TerminateSession2Error&gt;&gt; TerminateSession2AsResult(TerminateSession2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -6230,6 +8609,29 @@ catch (ApiException<CancelStepsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.StepApi.CancelStepsAsResult(new CancelStepsRequest
+{
+    XAmzTarget = XAmzTargetAmazonEmrStepApi.ElasticMapReduceCancelSteps,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -6248,6 +8650,8 @@ catch (ApiException<CancelStepsError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonEmr/Core/Exceptions/ApiException.cs)&lt;[CancelStepsError](src/AmazonEmr/Errors/CancelStepsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, CancelStepsError&gt;&gt; CancelStepsAsResult(CancelStepsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -6298,6 +8702,29 @@ catch (ApiException<DescribeStepError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.StepApi.DescribeStepAsResult(new DescribeStepRequest
+{
+    XAmzTarget = XAmzTargetDescribeStep.ElasticMapReduceDescribeStep,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -6316,6 +8743,8 @@ catch (ApiException<DescribeStepError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonEmr/Core/Exceptions/ApiException.cs)&lt;[DescribeStepError](src/AmazonEmr/Errors/DescribeStepError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DescribeStepError&gt;&gt; DescribeStepAsResult(DescribeStepRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -6363,6 +8792,29 @@ catch (ApiException<ListStepsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.StepApi.ListStepsAsResult(new ListStepsRequest
+{
+    XAmzTarget = XAmzTargetListSteps.ElasticMapReduceListSteps,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -6381,6 +8833,8 @@ catch (ApiException<ListStepsError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonEmr/Core/Exceptions/ApiException.cs)&lt;[ListStepsError](src/AmazonEmr/Errors/ListStepsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, ListStepsError&gt;&gt; ListStepsAsResult(ListStepsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -6435,6 +8889,29 @@ catch (ApiException<CreateStudioError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.StudioApi.CreateStudioAsResult(new CreateStudioRequest
+{
+    XAmzTarget = XAmzTargetAmazonEmrStudioApi.ElasticMapReduceCreateStudio,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -6453,6 +8930,8 @@ catch (ApiException<CreateStudioError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonEmr/Core/Exceptions/ApiException.cs)&lt;[CreateStudioError](src/AmazonEmr/Errors/CreateStudioError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, CreateStudioError&gt;&gt; CreateStudioAsResult(CreateStudioRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -6503,6 +8982,29 @@ catch (ApiException<DeleteStudioError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.StudioApi.DeleteStudioAsResult(new DeleteStudioRequest
+{
+    XAmzTarget = XAmzTargetDeleteStudio.ElasticMapReduceDeleteStudio,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -6521,6 +9023,8 @@ catch (ApiException<DeleteStudioError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonEmr/Core/Exceptions/ApiException.cs)&lt;[DeleteStudioError](src/AmazonEmr/Errors/DeleteStudioError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DeleteStudioError&gt;&gt; DeleteStudioAsResult(DeleteStudioRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -6571,6 +9075,29 @@ catch (ApiException<DescribeStudioError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.StudioApi.DescribeStudioAsResult(new DescribeStudioRequest
+{
+    XAmzTarget = XAmzTargetDescribeStudio.ElasticMapReduceDescribeStudio,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -6589,6 +9116,8 @@ catch (ApiException<DescribeStudioError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonEmr/Core/Exceptions/ApiException.cs)&lt;[DescribeStudioError](src/AmazonEmr/Errors/DescribeStudioError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DescribeStudioError&gt;&gt; DescribeStudioAsResult(DescribeStudioRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -6639,6 +9168,29 @@ catch (ApiException<ListStudiosError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.StudioApi.ListStudiosAsResult(new ListStudiosRequest
+{
+    XAmzTarget = XAmzTargetListStudios.ElasticMapReduceListStudios,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -6657,6 +9209,8 @@ catch (ApiException<ListStudiosError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonEmr/Core/Exceptions/ApiException.cs)&lt;[ListStudiosError](src/AmazonEmr/Errors/ListStudiosError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, ListStudiosError&gt;&gt; ListStudiosAsResult(ListStudiosRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -6707,6 +9261,29 @@ catch (ApiException<UpdateStudioError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.StudioApi.UpdateStudioAsResult(new UpdateStudioRequest
+{
+    XAmzTarget = XAmzTargetUpdateStudio.ElasticMapReduceUpdateStudio,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -6725,6 +9302,8 @@ catch (ApiException<UpdateStudioError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonEmr/Core/Exceptions/ApiException.cs)&lt;[UpdateStudioError](src/AmazonEmr/Errors/UpdateStudioError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, UpdateStudioError&gt;&gt; UpdateStudioAsResult(UpdateStudioRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -6779,6 +9358,29 @@ catch (ApiException<CreateStudioSessionMappingError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.StudioSessionMapping.CreateStudioSessionMappingAsResult(new CreateStudioSessionMappingRequest
+{
+    XAmzTarget = XAmzTargetAmazonEmrStudioSessionMappingApi.ElasticMapReduceCreateStudioSessionMapping,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -6797,6 +9399,8 @@ catch (ApiException<CreateStudioSessionMappingError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonEmr/Core/Exceptions/ApiException.cs)&lt;[CreateStudioSessionMappingError](src/AmazonEmr/Errors/CreateStudioSessionMappingError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, CreateStudioSessionMappingError&gt;&gt; CreateStudioSessionMappingAsResult(CreateStudioSessionMappingRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -6847,6 +9451,29 @@ catch (ApiException<DeleteStudioSessionMappingError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.StudioSessionMapping.DeleteStudioSessionMappingAsResult(new DeleteStudioSessionMappingRequest
+{
+    XAmzTarget = XAmzTargetDeleteStudioSessionMapping.ElasticMapReduceDeleteStudioSessionMapping,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -6865,6 +9492,8 @@ catch (ApiException<DeleteStudioSessionMappingError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonEmr/Core/Exceptions/ApiException.cs)&lt;[DeleteStudioSessionMappingError](src/AmazonEmr/Errors/DeleteStudioSessionMappingError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DeleteStudioSessionMappingError&gt;&gt; DeleteStudioSessionMappingAsResult(DeleteStudioSessionMappingRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -6915,6 +9544,29 @@ catch (ApiException<GetStudioSessionMappingError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.StudioSessionMapping.GetStudioSessionMappingAsResult(new GetStudioSessionMappingRequest
+{
+    XAmzTarget = XAmzTargetGetStudioSessionMapping.ElasticMapReduceGetStudioSessionMapping,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -6933,6 +9585,8 @@ catch (ApiException<GetStudioSessionMappingError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonEmr/Core/Exceptions/ApiException.cs)&lt;[GetStudioSessionMappingError](src/AmazonEmr/Errors/GetStudioSessionMappingError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, GetStudioSessionMappingError&gt;&gt; GetStudioSessionMappingAsResult(GetStudioSessionMappingRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -6983,6 +9637,29 @@ catch (ApiException<ListStudioSessionMappingsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.StudioSessionMapping.ListStudioSessionMappingsAsResult(new ListStudioSessionMappingsRequest
+{
+    XAmzTarget = XAmzTargetListStudioSessionMappings.ElasticMapReduceListStudioSessionMappings,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -7001,6 +9678,8 @@ catch (ApiException<ListStudioSessionMappingsError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonEmr/Core/Exceptions/ApiException.cs)&lt;[ListStudioSessionMappingsError](src/AmazonEmr/Errors/ListStudioSessionMappingsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, ListStudioSessionMappingsError&gt;&gt; ListStudioSessionMappingsAsResult(ListStudioSessionMappingsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -7051,6 +9730,29 @@ catch (ApiException<UpdateStudioSessionMappingError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.StudioSessionMapping.UpdateStudioSessionMappingAsResult(new UpdateStudioSessionMappingRequest
+{
+    XAmzTarget = XAmzTargetUpdateStudioSessionMapping.ElasticMapReduceUpdateStudioSessionMapping,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -7069,6 +9771,8 @@ catch (ApiException<UpdateStudioSessionMappingError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonEmr/Core/Exceptions/ApiException.cs)&lt;[UpdateStudioSessionMappingError](src/AmazonEmr/Errors/UpdateStudioSessionMappingError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, UpdateStudioSessionMappingError&gt;&gt; UpdateStudioSessionMappingAsResult(UpdateStudioSessionMappingRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -7120,6 +9824,29 @@ catch (ApiException<AddTags2Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Tags.AddTags2AsResult(new AddTags2Request
+{
+    XAmzTarget = XAmzTargetAddTags.ElasticMapReduceAddTags,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -7138,6 +9865,8 @@ catch (ApiException<AddTags2Error> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonEmr/Core/Exceptions/ApiException.cs)&lt;[AddTags2Error](src/AmazonEmr/Errors/AddTags2Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, AddTags2Error&gt;&gt; AddTags2AsResult(AddTags2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -7189,6 +9918,33 @@ catch (ApiException<ListTagsForResourceError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Tags.ListTagsForResourceAsResult(new ListTagsForResourceRequest
+{
+    ResourceArn = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListTagsForResourceResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetResourceNotFoundException(out var payload))
+    {
+        // TODO: Handle 'payload' of type ResourceNotFoundException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -7207,6 +9963,8 @@ catch (ApiException<ListTagsForResourceError> ex)
 **OnSuccess**: <code>[ListTagsForResourceResponse](src/AmazonEmr/Models/ListTagsForResourceResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonEmr/Core/Exceptions/ApiException.cs)&lt;[ListTagsForResourceError](src/AmazonEmr/Errors/ListTagsForResourceError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListTagsForResourceResponse, ListTagsForResourceError&gt;&gt; ListTagsForResourceAsResult(ListTagsForResourceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -7257,6 +10015,29 @@ catch (ApiException<RemoveTags2Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Tags.RemoveTags2AsResult(new RemoveTags2Request
+{
+    XAmzTarget = XAmzTargetRemoveTags.ElasticMapReduceRemoveTags,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -7275,6 +10056,8 @@ catch (ApiException<RemoveTags2Error> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonEmr/Core/Exceptions/ApiException.cs)&lt;[RemoveTags2Error](src/AmazonEmr/Errors/RemoveTags2Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, RemoveTags2Error&gt;&gt; RemoveTags2AsResult(RemoveTags2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -7323,6 +10106,30 @@ catch (ApiException<TagResourceError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Tags.TagResourceAsResult(new TagResourceRequest { ResourceArn = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetResourceNotFoundException(out var payload))
+    {
+        // TODO: Handle 'payload' of type ResourceNotFoundException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -7341,6 +10148,8 @@ catch (ApiException<TagResourceError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonEmr/Core/Exceptions/ApiException.cs)&lt;[TagResourceError](src/AmazonEmr/Errors/TagResourceError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, TagResourceError&gt;&gt; TagResourceAsResult(TagResourceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -7393,6 +10202,34 @@ catch (ApiException<UntagResourceError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Tags.UntagResourceAsResult(new UntagResourceRequest
+{
+    ResourceArn = "some example string",
+    TagKeys = ["some example string"],
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetResourceNotFoundException(out var payload))
+    {
+        // TODO: Handle 'payload' of type ResourceNotFoundException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -7411,6 +10248,8 @@ catch (ApiException<UntagResourceError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonEmr/Core/Exceptions/ApiException.cs)&lt;[UntagResourceError](src/AmazonEmr/Errors/UntagResourceError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, UntagResourceError&gt;&gt; UntagResourceAsResult(UntagResourceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -7463,6 +10302,30 @@ catch (ApiException<CreateVirtualClusterError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.VirtualClusters.CreateVirtualClusterAsResult(new CreateVirtualClusterRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CreateVirtualClusterResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetResourceNotFoundException(out var payload))
+    {
+        // TODO: Handle 'payload' of type ResourceNotFoundException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -7481,6 +10344,8 @@ catch (ApiException<CreateVirtualClusterError> ex)
 **OnSuccess**: <code>[CreateVirtualClusterResponse](src/AmazonEmr/Models/CreateVirtualClusterResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonEmr/Core/Exceptions/ApiException.cs)&lt;[CreateVirtualClusterError](src/AmazonEmr/Errors/CreateVirtualClusterError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CreateVirtualClusterResponse, CreateVirtualClusterError&gt;&gt; CreateVirtualClusterAsResult(CreateVirtualClusterRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -7532,6 +10397,33 @@ catch (ApiException<DeleteVirtualClusterError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.VirtualClusters.DeleteVirtualClusterAsResult(new DeleteVirtualClusterRequest
+{
+    Id = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DeleteVirtualClusterResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -7550,6 +10442,8 @@ catch (ApiException<DeleteVirtualClusterError> ex)
 **OnSuccess**: <code>[DeleteVirtualClusterResponse](src/AmazonEmr/Models/DeleteVirtualClusterResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonEmr/Core/Exceptions/ApiException.cs)&lt;[DeleteVirtualClusterError](src/AmazonEmr/Errors/DeleteVirtualClusterError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DeleteVirtualClusterResponse, DeleteVirtualClusterError&gt;&gt; DeleteVirtualClusterAsResult(DeleteVirtualClusterRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -7601,6 +10495,33 @@ catch (ApiException<DescribeVirtualClusterError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.VirtualClusters.DescribeVirtualClusterAsResult(new DescribeVirtualClusterRequest
+{
+    Id = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DescribeVirtualClusterResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetResourceNotFoundException(out var payload))
+    {
+        // TODO: Handle 'payload' of type ResourceNotFoundException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -7619,6 +10540,8 @@ catch (ApiException<DescribeVirtualClusterError> ex)
 **OnSuccess**: <code>[DescribeVirtualClusterResponse](src/AmazonEmr/Models/DescribeVirtualClusterResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonEmr/Core/Exceptions/ApiException.cs)&lt;[DescribeVirtualClusterError](src/AmazonEmr/Errors/DescribeVirtualClusterError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DescribeVirtualClusterResponse, DescribeVirtualClusterError&gt;&gt; DescribeVirtualClusterAsResult(DescribeVirtualClusterRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -7667,6 +10590,30 @@ catch (ApiException<ListVirtualClustersError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.VirtualClusters.ListVirtualClustersAsResult(new ListVirtualClustersRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListVirtualClustersResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -7685,6 +10632,8 @@ catch (ApiException<ListVirtualClustersError> ex)
 **OnSuccess**: <code>[ListVirtualClustersResponse](src/AmazonEmr/Models/ListVirtualClustersResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonEmr/Core/Exceptions/ApiException.cs)&lt;[ListVirtualClustersError](src/AmazonEmr/Errors/ListVirtualClustersError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListVirtualClustersResponse, ListVirtualClustersError&gt;&gt; ListVirtualClustersAsResult(ListVirtualClustersRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -7736,6 +10685,33 @@ catch (ApiException<UpdateVirtualClusterError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.VirtualClusters.UpdateVirtualClusterAsResult(new UpdateVirtualClusterRequest
+{
+    Id = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type UpdateVirtualClusterResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetResourceNotFoundException(out var payload))
+    {
+        // TODO: Handle 'payload' of type ResourceNotFoundException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -7754,6 +10730,8 @@ catch (ApiException<UpdateVirtualClusterError> ex)
 **OnSuccess**: <code>[UpdateVirtualClusterResponse](src/AmazonEmr/Models/UpdateVirtualClusterResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonEmr/Core/Exceptions/ApiException.cs)&lt;[UpdateVirtualClusterError](src/AmazonEmr/Errors/UpdateVirtualClusterError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;UpdateVirtualClusterResponse, UpdateVirtualClusterError&gt;&gt; UpdateVirtualClusterAsResult(UpdateVirtualClusterRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
